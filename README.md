@@ -35,10 +35,10 @@ O projeto será desenvolvido sem frameworks ou bibliotecas externas.
 
 | Integrante | Responsabilidade |
 |---|---|
-| Murilo | CSS e estilização |
-| Miguel | HTML e estruturação |
-| Caio | JavaScript e funcionalidades |
-| Wilson | Documentação, planejamento, organização e testes |
+| [Murilo Belizário](https://github.com/MuriStack) | CSS e estilização |
+| [Miguel Ávila](https://github.com/MiguelStack) | HTML e estruturação |
+| [Francisco Wilson](https://github.com/WilsonStack) | Documentação, planejamento, organização e testes |
+| [Caio Salgado](https://github.com/CaioStack) | JavaScript e funcionalidades |
 
 ## 📌 Status do projeto
 

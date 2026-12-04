@@ -15,7 +15,7 @@
 | **Professor** | Thomaz Maia de Almeida |
 | **Criação** | 02/12/2026 |
 | **Última atualização** | 04/12/2026 |
-| **Versão do documento** | 1.1 |
+| **Versão do documento** | 1.2 |
 
 ### 1.1 Equipe de desenvolvimento
 
@@ -79,13 +79,25 @@ A aplicação será composta por três setores principais, representando diferen
 | Setor | Identificação | Organização | Quantidade |
 |---|---|---|---:|
 | **Plateia** | A1 até E12 | Cinco fileiras, identificadas de A a E, com doze assentos cada. | 60 |
-| **Camarotes** | CE1 até CE4 e CD1 até CD4 | Oito assentos distribuídos entre os camarotes esquerdo e direito. | 8 |
+| **Camarotes esquerdos** | CE1 até CE4 | Quatro camarotes, cada um contendo três assentos individualmente identificados. | 12 |
+| **Camarotes direitos** | CD1 até CD4 | Quatro camarotes, cada um contendo três assentos individualmente identificados. | 12 |
 | **Mezanino** | MA1 até MA12 e MB1 até MB12 | Duas fileiras, identificadas como MA e MB, com doze assentos cada. | 24 |
-| **Total** | — | Três setores. | **92** |
+| **Total** | — | Três setores, incluindo oito camarotes. | **108** |
 
-Os identificadores permitem reconhecer individualmente cada assento e relacioná-lo ao respectivo setor.
+### 5.2 Identificação individual dos assentos
 
-### 5.2 Estados dos assentos
+Cada assento deverá possuir um identificador único, permitindo sua identificação, seleção e atualização de estado.
+
+A identificação seguirá os seguintes padrões:
+
+- **Plateia:** A1 até A12, B1 até B12, C1 até C12, D1 até D12 e E1 até E12.
+- **Camarotes esquerdos:** CE1-1, CE1-2, CE1-3 até CE4-1, CE4-2 e CE4-3.
+- **Camarotes direitos:** CD1-1, CD1-2, CD1-3 até CD4-1, CD4-2 e CD4-3.
+- **Mezanino:** MA1 até MA12 e MB1 até MB12.
+
+Nos camarotes, o primeiro código identifica o compartimento e o número após o hífen identifica o assento dentro dele.
+
+### 5.3 Estados dos assentos
 
 Cada assento deverá apresentar um estado que indique sua disponibilidade.
 
@@ -97,7 +109,7 @@ Cada assento deverá apresentar um estado que indique sua disponibilidade.
 
 A interface deverá apresentar uma legenda para facilitar a identificação dos diferentes estados.
 
-### 5.3 Funcionamento da seleção
+### 5.4 Funcionamento da seleção
 
 O processo de seleção deverá seguir as seguintes regras:
 
@@ -108,12 +120,12 @@ O processo de seleção deverá seguir as seguintes regras:
 5. O resumo deverá acompanhar todas as alterações realizadas na seleção.
 6. O botão de limpeza deverá remover todos os assentos selecionados de uma só vez.
 
-### 5.4 Limites do projeto
+### 5.5 Limites do projeto
 
 **Funcionalidades incluídas:**
 
 - Representação visual do teatro e de seus setores.
-- Identificação individual dos 92 assentos.
+- Identificação individual dos 108 assentos.
 - Indicação dos estados disponíveis, selecionados e ocupados.
 - Seleção e desmarcação de assentos.
 - Atualização automática da quantidade de assentos selecionados.
@@ -130,7 +142,7 @@ O processo de seleção deverá seguir as seguintes regras:
 - Confirmação de reservas reais.
 - Integração com sistemas externos de venda de ingressos.
 
-### 5.5 Aspectos que poderão evoluir durante o desenvolvimento
+### 5.6 Aspectos que poderão evoluir durante o desenvolvimento
 
 Algumas características visuais e de apresentação poderão ser ajustadas conforme a implementação e os testes da aplicação.
 
@@ -174,7 +186,7 @@ Os arquivos da aplicação serão responsáveis pela estrutura HTML, estilizaç�
 A aplicação deverá ser considerada funcional quando atender aos seguintes critérios:
 
 - [ ] Apresentar os três setores do teatro.
-- [ ] Exibir os assentos com identificações individuais.
+- [ ] Exibir os 108 assentos com identificações individuais.
 - [ ] Diferenciar visualmente os estados dos assentos.
 - [ ] Permitir selecionar e desmarcar assentos disponíveis.
 - [ ] Impedir a seleção de assentos ocupados.
@@ -192,4 +204,5 @@ O histórico registra a evolução da documentação e as principais decisões i
 | Data | Versão | Alteração | Motivo |
 |---|---|---|---|
 | 02/12/2026 | 1.0 | Criação da DRI, apresentação da proposta e definição inicial dos requisitos funcionais, técnicos e do escopo. | Estabelecer a base de planejamento da aplicação. |
-| 04/12/2026 | 1.1 | Atualização da identificação do projeto, consolidação dos setores, definição da quantidade e dos identificadores dos assentos e inclusão dos critérios gerais de validação. | Alinhar a DRI ao planejamento JavaScript e ao desenvolvimento inicial da aplicação. |
+| 04/12/2026 | 1.1 | Atualização da identificação do projeto, consolidação dos setores, definição inicial da quantidade e dos identificadores dos assentos e inclusão dos critérios gerais de validação. | Alinhar a DRI ao planejamento JavaScript e ao desenvolvimento inicial da aplicação. |
+| 04/12/2026 | 1.2 | Correção da quantidade total de assentos de 92 para 108, com detalhamento dos três assentos de cada camarote e seus identificadores individuais. | Adequar a documentação à disposição apresentada no wireframe. |

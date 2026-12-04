@@ -9,33 +9,36 @@
 |---|---|
 | **Aplicação** | Teatro Aurora |
 | **Categoria** | Sistema web interativo |
-| **Contexto** | Visualização e reserva simulada de assentos |
+| **Contexto** | Visualização e reserva simulada de assentos em um teatro |
+| **Instituição** | Instituto Federal de Educação, Ciência e Tecnologia do Ceará (IFCE) — Campus Maranguape |
+| **Disciplina** | WEB-I |
+| **Professor** | Thomaz Maia de Almeida |
 | **Criação** | 02/12/2026 |
-| **Última atualização** | 02/12/2026 |
-| **Versão do documento** | 1.0 |
+| **Última atualização** | 04/12/2026 |
+| **Versão do documento** | 1.1 |
 
-### Equipe de desenvolvimento
+### 1.1 Equipe de desenvolvimento
 
 | Integrante | Responsabilidade principal |
 |---|---|
-| [Murilo Belizário](https://github.com/MuriStack) | Desenvolvimento CSS e estilização |
-| [Miguel Ávila](https://github.com/MiguelStack) | Estruturação HTML |
-| [Francisco Wilson](https://github.com/WilsonStack) | Documentação, planejamento e testes |
-| [Caio Salgado](https://github.com/CaioStack) | Desenvolvimento JavaScript e funcionalidades |
+| [Murilo Belizário](https://github.com/MuriStack) | Desenvolvimento CSS e estilização da interface. |
+| [Miguel Ávila](https://github.com/MiguelStack) | Estruturação e desenvolvimento HTML. |
+| [Francisco Wilson](https://github.com/WilsonStack) | Documentação, planejamento, organização e testes. |
+| [Caio Salgado](https://github.com/CaioStack) | Desenvolvimento JavaScript e implementação das funcionalidades. |
 
 ## 2. Apresentação e proposta da aplicação
 
 O **Teatro Aurora** é uma aplicação web interativa que busca transportar a experiência de escolha de assentos de um teatro clássico para o ambiente digital. Inspirado na arquitetura dos tradicionais teatros europeus, o projeto propõe unir a elegância dos espaços históricos à praticidade e à interatividade de uma aplicação moderna.
 
-A interface será desenvolvida para representar visualmente um teatro, com diferentes setores e níveis de assentos, como plateia, camarotes e mezanino. A identidade visual buscará transmitir a atmosfera dos grandes espetáculos, utilizando referências como cortinas de veludo, detalhes dourados, lustres e elementos arquitetônicos ornamentados.
+A interface representará visualmente um teatro, com diferentes setores e níveis de assentos, incluindo plateia, camarotes e mezanino. A identidade visual será inspirada na atmosfera dos grandes espetáculos, utilizando elementos como cortinas de veludo, detalhes dourados, lustres e estruturas arquitetônicas ornamentadas.
 
-Por meio da aplicação, o usuário poderá explorar os setores, visualizar individualmente os assentos e identificar quais estão disponíveis, ocupados ou selecionados. Também poderá escolher e desmarcar lugares, acompanhar a quantidade selecionada e consultar um resumo de suas escolhas.
+Por meio da aplicação, o usuário poderá visualizar os setores, identificar individualmente os assentos e verificar quais estão disponíveis, ocupados ou selecionados. Também poderá selecionar e desmarcar lugares, acompanhar a quantidade de assentos escolhidos e consultar um resumo de sua seleção.
 
-O sistema terá finalidade acadêmica e demonstrativa. Portanto, a reserva será simulada, sem processamento de pagamentos ou confirmação de reservas reais.
+O projeto possui finalidade acadêmica e demonstrativa. Portanto, o processo de reserva será simulado, sem processamento de pagamentos ou confirmação de reservas reais.
 
 ## 3. Requisitos funcionais
 
-Os requisitos funcionais descrevem as operações que a aplicação deverá oferecer ao usuário.
+Os requisitos funcionais descrevem as operações e funcionalidades que a aplicação deverá oferecer ao usuário.
 
 | ID | Requisito |
 |---|---|
@@ -57,68 +60,136 @@ Os requisitos técnicos estabelecem as tecnologias e os critérios que deverão 
 | **RT02** | CSS3 | Utilizar Flexbox na construção e organização do mapa de assentos. |
 | **RT03** | JavaScript | Implementar a lógica de seleção, desmarcação, identificação e atualização dos assentos. |
 
-### Diretrizes de desenvolvimento
+### 4.1 Diretrizes de desenvolvimento
 
 - Utilizar HTML, CSS e JavaScript puros, sem frameworks ou bibliotecas externas.
 - Manter a estrutura, a estilização e a lógica da aplicação em arquivos separados.
 - Adotar nomes claros e consistentes para classes, identificadores e variáveis.
 - Manter o código organizado, indentado e de fácil manutenção.
+- Garantir que as funcionalidades implementadas correspondam aos requisitos definidos neste documento.
 
-## 5. Escopo e decisões iniciais
+## 5. Escopo e decisões do projeto
 
-Esta seção registra as decisões que orientarão o desenvolvimento inicial e delimita as características previstas para a aplicação.
+Esta seção apresenta as decisões estabelecidas pela equipe para orientar o desenvolvimento da aplicação.
 
-### 5.1 Organização do teatro
+### 5.1 Organização dos setores
 
-| Elemento | Definição inicial |
-|---|---|
-| **Plateia** | Setor principal, localizado no nível inferior do teatro. |
-| **Camarotes** | Espaços laterais elevados, inspirados nos teatros clássicos. |
-| **Mezanino** | Setor superior destinado à representação de assentos em outro nível. |
-| **Identificação dos assentos** | Cada lugar deverá possuir um identificador individual. |
+A aplicação será composta por três setores principais, representando diferentes áreas de um teatro clássico.
 
-### 5.2 Funcionamento da seleção
+| Setor | Identificação | Organização | Quantidade |
+|---|---|---|---:|
+| **Plateia** | A1 até E12 | Cinco fileiras, identificadas de A a E, com doze assentos cada. | 60 |
+| **Camarotes** | CE1 até CE4 e CD1 até CD4 | Oito assentos distribuídos entre os camarotes esquerdo e direito. | 8 |
+| **Mezanino** | MA1 até MA12 e MB1 até MB12 | Duas fileiras, identificadas como MA e MB, com doze assentos cada. | 24 |
+| **Total** | — | Três setores. | **92** |
 
-| Elemento | Comportamento esperado |
-|---|---|
-| **Disponível** | Poderá ser selecionado pelo usuário. |
-| **Selecionado** | Deverá apresentar uma diferenciação visual e integrar o resumo da escolha. |
-| **Ocupado** | Não poderá ser selecionado. |
-| **Desmarcação** | Um assento selecionado poderá voltar ao estado disponível. |
+Os identificadores permitem reconhecer individualmente cada assento e relacioná-lo ao respectivo setor.
 
-### 5.3 Limites do projeto
+### 5.2 Estados dos assentos
 
-**O que estará incluído:**
+Cada assento deverá apresentar um estado que indique sua disponibilidade.
 
-- Representação visual dos setores e assentos.
-- Identificação dos estados dos lugares.
+| Estado | Descrição | Comportamento |
+|---|---|---|
+| **Disponível** | Assento livre para escolha. | Poderá ser selecionado pelo usuário. |
+| **Selecionado** | Assento escolhido durante a utilização da aplicação. | Deverá apresentar diferenciação visual e integrar o resumo da seleção. |
+| **Ocupado** | Assento indisponível para escolha. | Não poderá ser selecionado ou incluído na seleção do usuário. |
+
+A interface deverá apresentar uma legenda para facilitar a identificação dos diferentes estados.
+
+### 5.3 Funcionamento da seleção
+
+O processo de seleção deverá seguir as seguintes regras:
+
+1. Ao clicar em um assento disponível, ele deverá passar para o estado selecionado.
+2. Ao clicar novamente em um assento selecionado, ele deverá voltar ao estado disponível.
+3. Assentos ocupados não poderão ser selecionados.
+4. A quantidade de assentos selecionados deverá ser atualizada automaticamente.
+5. O resumo deverá acompanhar todas as alterações realizadas na seleção.
+6. O botão de limpeza deverá remover todos os assentos selecionados de uma só vez.
+
+### 5.4 Limites do projeto
+
+**Funcionalidades incluídas:**
+
+- Representação visual do teatro e de seus setores.
+- Identificação individual dos 92 assentos.
+- Indicação dos estados disponíveis, selecionados e ocupados.
 - Seleção e desmarcação de assentos.
-- Resumo das escolhas realizadas.
+- Atualização automática da quantidade de assentos selecionados.
+- Resumo dos assentos escolhidos.
+- Limpeza completa da seleção.
 - Simulação do processo de reserva.
 
-**O que não estará incluído inicialmente:**
+**Funcionalidades não incluídas:**
 
 - Cadastro e autenticação de usuários.
-- Banco de dados ou armazenamento permanente de reservas.
+- Banco de dados.
+- Armazenamento permanente das reservas.
 - Processamento de pagamentos.
 - Confirmação de reservas reais.
+- Integração com sistemas externos de venda de ingressos.
 
-### 5.4 Decisões pendentes
+### 5.5 Aspectos que poderão evoluir durante o desenvolvimento
 
-Algumas definições serão estabelecidas durante o planejamento e o desenvolvimento.
+Algumas características visuais e de apresentação poderão ser ajustadas conforme a implementação e os testes da aplicação.
 
-| Questão | Situação |
+| Aspecto | Diretriz |
 |---|---|
-| Quantidade total de assentos | A definir pela equipe. |
-| Distribuição dos assentos por setor | A definir pela equipe. |
-| Identificação das fileiras e dos lugares | A definir pela equipe. |
-| Distribuição inicial dos assentos ocupados | A definir pela equipe. |
-| Organização visual definitiva dos setores | A definir após o wireframe. |
+| **Distribuição visual dos setores** | Poderá receber ajustes para melhorar a representação do teatro e a organização da interface. |
+| **Identidade visual** | Poderá ser refinada durante a estilização, mantendo a inspiração nos teatros clássicos. |
+| **Assentos inicialmente ocupados** | A distribuição será definida pela equipe durante a implementação. |
+| **Responsividade** | A interface poderá receber ajustes para melhorar a visualização em diferentes tamanhos de tela. |
 
-## 6. Histórico de alterações
+Esses ajustes não deverão alterar o escopo principal nem comprometer os requisitos funcionais estabelecidos.
 
-O histórico registra a evolução do documento e as decisões incorporadas ao longo do desenvolvimento.
+## 6. Organização dos arquivos
+
+O projeto deverá manter seus arquivos organizados, separando a aplicação dos documentos de planejamento.
+
+Estrutura prevista:
+
+```text
+Teatro_Aurora/
+│
+├── index.html
+├── style.css
+├── script.js
+├── README.md
+├── LICENSE
+│
+├── img/
+│
+└── docs/
+    ├── DRI.md
+    ├── wireframe.png
+    ├── planejamento-js.md
+    └── relatorio-testes.md
+```
+
+Os arquivos da aplicação serão responsáveis pela estrutura HTML, estilização CSS e funcionalidades JavaScript. A pasta `docs/` reunirá os documentos utilizados para registrar e acompanhar o desenvolvimento.
+
+## 7. Critérios gerais de validação
+
+A aplicação deverá ser considerada funcional quando atender aos seguintes critérios:
+
+- [ ] Apresentar os três setores do teatro.
+- [ ] Exibir os assentos com identificações individuais.
+- [ ] Diferenciar visualmente os estados dos assentos.
+- [ ] Permitir selecionar e desmarcar assentos disponíveis.
+- [ ] Impedir a seleção de assentos ocupados.
+- [ ] Atualizar corretamente o contador de assentos selecionados.
+- [ ] Apresentar o resumo atualizado da seleção.
+- [ ] Permitir limpar todos os assentos selecionados.
+- [ ] Manter a organização visual e estrutural da interface.
+
+A validação deverá ser realizada por meio de testes durante o desenvolvimento, com registro dos problemas encontrados e das correções realizadas.
+
+## 8. Histórico de alterações
+
+O histórico registra a evolução da documentação e as principais decisões incorporadas ao projeto.
 
 | Data | Versão | Alteração | Motivo |
 |---|---|---|---|
-| 02/12/2026 | 1.0 | Criação da DRI, apresentação da proposta e definição inicial dos requisitos e do escopo. | Estabelecer a base de planejamento da aplicação. |
+| 02/12/2026 | 1.0 | Criação da DRI, apresentação da proposta e definição inicial dos requisitos funcionais, técnicos e do escopo. | Estabelecer a base de planejamento da aplicação. |
+| 04/12/2026 | 1.1 | Atualização da identificação do projeto, consolidação dos setores, definição da quantidade e dos identificadores dos assentos e inclusão dos critérios gerais de validação. | Alinhar a DRI ao planejamento JavaScript e ao desenvolvimento inicial da aplicação. |

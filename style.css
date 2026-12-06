@@ -101,3 +101,49 @@ main {
     background-color: #31543a;
     color: #f5e6c8;
 }
+
+.setor-camarotes {
+    margin-bottom: 50px;
+}
+
+.setor-camarotes h3 {
+    color: #d4af65;
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.camarotes-esquerda,
+.camarotes-direita {
+    display: inline-block;
+    width: 300px;
+    vertical-align: top;
+}
+
+.camarote {
+    margin-bottom: 15px;
+    padding: 15px;
+    border: 2px solid #a77b3b;
+    background-color: #241613;
+}
+
+.camarote button {
+    width: 35px;
+    height: 35px;
+    margin: 4px;
+    border: 1px solid #a77b3b;
+    border-radius: 6px;
+    background-color: #31543a;
+    color: #f5e6c8;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 12px;
+}
+
+.setor-mezanino {
+    margin-bottom: 50px;
+}
+
+.setor-mezanino h3 {
+    color: #d4af65;
+    font-size: 24px;
+    margin-bottom: 20px;
+}

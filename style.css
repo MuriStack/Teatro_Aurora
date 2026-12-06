@@ -21,7 +21,6 @@ header {
 header h1 {
     font-size: 40px;
     letter-spacing: 4px;
-    text-transform: uppercase;
 }
 
 header p {
@@ -35,7 +34,7 @@ main {
 }
 
 .area-teatro {
-    width: 90%;
+    width: 900px;
     margin: 0px;
     text-align: center;
 }
@@ -52,7 +51,7 @@ main {
 }
 
 .palco {
-    width: 80%;
+    width: 700px;
     margin: 0px;
     margin-bottom: 40px;
     padding: 25px;
@@ -64,4 +63,41 @@ main {
 .palco h3 {
     font-size: 22px;
     letter-spacing: 5px;
+}
+
+.setor-plateia {
+    margin-bottom: 50px;
+}
+
+.setor-plateia h3 {
+    color: #d4af65;
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.fileira {
+    margin-bottom: 12px;
+}
+
+.identificacao-fileira {
+    display: inline-block;
+    width: 25px;
+    margin-right: 10px;
+    color: #d4af65;
+    font-weight: bold;
+}
+
+.assento {
+    width: 35px;
+    height: 35px;
+    margin: 4px;
+    border: 1px solid #a77b3b;
+    border-radius: 6px;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 12px;
+}
+
+.disponivel {
+    background-color: #31543a;
+    color: #f5e6c8;
 }

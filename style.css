@@ -34,7 +34,7 @@ main {
 }
 
 .area-teatro {
-    width: 900px;
+    width: 1100px;
     margin: 0px;
     text-align: center;
 }
@@ -77,6 +77,7 @@ main {
 
 .fileira {
     margin-bottom: 12px;
+    white-space: nowrap;
 }
 
 .identificacao-fileira {
@@ -115,7 +116,7 @@ main {
 .camarotes-esquerda,
 .camarotes-direita {
     display: inline-block;
-    width: 300px;
+    width: 200px;
     vertical-align: top;
 }
 
@@ -146,4 +147,32 @@ main {
     color: #d4af65;
     font-size: 24px;
     margin-bottom: 20px;
+}
+
+.layout-teatro {
+    display: flex;
+    align-items: flex-start;
+    gap: 30px;
+}
+
+.mapa-teatro {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 20px;
+}
+
+.setores-centrais {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 620px;
+    flex-shrink: 0;
+}
+
+.resumo-selecao {
+    width: 280px;
+    padding: 20px;
+    background-color: #241613;
+    border: 2px solid #a77b3b;
 }

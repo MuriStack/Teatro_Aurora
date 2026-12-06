@@ -29,3 +29,39 @@ header p {
     font-size: 16px;
     color: #e0c9a0;
 }
+
+main {
+    padding: 40px 20px;
+}
+
+.area-teatro {
+    width: 90%;
+    margin: 0px;
+    text-align: center;
+}
+
+.area-teatro h2 {
+    color: #d4af65;
+    font-size: 28px;
+}
+
+.area-teatro p {
+    margin-top: 10px;
+    margin-bottom: 30px;
+    color: #e0c9a0;
+}
+
+.palco {
+    width: 80%;
+    margin: 0px;
+    margin-bottom: 40px;
+    padding: 25px;
+    background-color: #4a1e1e;
+    border: 3px solid #a77b3b;
+    color: #f5e6c8;
+}
+
+.palco h3 {
+    font-size: 22px;
+    letter-spacing: 5px;
+}

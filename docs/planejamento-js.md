@@ -7,8 +7,8 @@
 | *Aplicação* | Teatro Aurora |
 | *Documento* | Planejamento das funcionalidades JavaScript |
 | *Criação* | 03/12/2026 |
-| *Última atualização* | 04/12/2026 |
-| *Versão do documento* | 1.1 |
+| *Última atualização* | 06/12/2026 |
+| *Versão do documento* | 1.2 |
 | *Referências* | [DRI](DRI.md) · [Wireframe v0](wireframe.png) |
 
 ## 2. Objetivo
@@ -63,15 +63,15 @@ Essa identificação permitirá que cada lugar seja selecionado, desmarcado e re
 
 ## 5. Tabela de planejamento
 
-Os nomes de classes, atributos e IDs abaixo são previstos e poderão ser ajustados para corresponder à estrutura HTML final.
+Os nomes de classes, atributos e IDs abaixo correspondem à estrutura HTML atual ou indicam elementos que ainda precisarão ser adicionados.
 
 | RF | Ação do usuário | Elementos HTML | Lógica pretendida | Recursos JS previstos | Responsável |
 |---|---|---|---|---|---|
 | *RF02* | Clicar em um assento disponível ou já selecionado. | Assentos do mapa (.assento), cada um com seu identificador (data-id). | Identificar o assento clicado. Se estiver disponível, mudar para selecionado. Se estiver selecionado, voltar para disponível. Atualizar a aparência e, em seguida, o contador (RF05) e o resumo (RF07). | Funções, evento de clique (addEventListener), querySelectorAll, condicionais if/else, classList.contains, classList.add e classList.remove. | Caio Salgado |
-| *RF03* | Clicar em um assento ocupado. | Assentos com a classe .ocupado; área de mensagens (#mensagens). | Antes de alterar o estado, verificar se o assento está ocupado. Se estiver, não alterar nada e exibir uma mensagem informando que o assento está ocupado. | Condicional if, classList.contains, return, textContent. | Caio Salgado |
-| *RF05* | Selecionar, desmarcar ou limpar assentos. | Contador de selecionados (#contador). | Após cada alteração, contar quantos assentos possuem a classe .selecionado e mostrar esse número na página. A contagem deverá considerar todos os setores. | Função atualizarContador(), querySelectorAll(".assento.selecionado"), propriedade length, textContent. | Caio Salgado |
-| *RF06* | Clicar no botão "Limpar seleção". | Botão #btn-limpar; assentos com a classe .selecionado. | Percorrer todos os assentos selecionados e devolvê-los ao estado disponível. Depois, atualizar o contador e o resumo. Se nenhum assento estiver selecionado, exibir uma mensagem informativa. | Evento de clique no botão, laço for ou forEach, classList.remove, chamadas das funções de atualização. | Caio Salgado |
-| *RF07* | Selecionar, desmarcar ou limpar assentos. | Lista do resumo (#lista-resumo). | Após cada alteração, limpar a lista e criar um item para cada assento selecionado, mostrando seu setor e identificador. Se não houver assentos selecionados, exibir uma mensagem informativa. | Função atualizarResumo(), laço de repetição, dataset, createElement e appendChild ou innerHTML. | Caio Salgado |
+| *RF03* | Clicar em um assento ocupado. | Assentos com a classe .ocupado; área de mensagens (#mensagens), a ser adicionada ao HTML. | Antes de alterar o estado, verificar se o assento está ocupado. Se estiver, não alterar nada e exibir uma mensagem informando que o assento está ocupado. | Condicional if, classList.contains, return, textContent. | Caio Salgado |
+| *RF05* | Selecionar, desmarcar ou limpar assentos. | Contador de selecionados (#quantidade-assentos). | Após cada alteração, contar quantos assentos possuem a classe .selecionado e mostrar esse número na página. A contagem deverá considerar todos os setores. | Função atualizarContador(), querySelectorAll(".assento.selecionado"), propriedade length, textContent. | Caio Salgado |
+| *RF06* | Clicar no botão "Limpar seleção". | Botão #limpar-selecao; assentos com a classe .selecionado. | Percorrer todos os assentos selecionados e devolvê-los ao estado disponível. Depois, atualizar o contador e o resumo. Se nenhum assento estiver selecionado, exibir uma mensagem informativa. | Evento de clique no botão, laço for ou forEach, classList.remove, chamadas das funções de atualização. | Caio Salgado |
+| *RF07* | Selecionar, desmarcar ou limpar assentos. | Lista do resumo (#lista-assentos). | Após cada alteração, limpar a lista e criar um item para cada assento selecionado, mostrando seu setor e identificador. Se não houver assentos selecionados, exibir uma mensagem informativa. | Função atualizarResumo(), laço de repetição, dataset, createElement e appendChild ou innerHTML. | Caio Salgado |
 
 ## 6. Funcionalidades planejadas
 
@@ -178,6 +178,7 @@ Registro das mudanças significativas entre o planejamento e a implementação.
 | Data | Requisito | Mudança | Motivo |
 |---|---|---|---|
 | 04/12/2026 | RF01, RF02, RF03, RF05 e RF07 | Atualização da identificação dos camarotes para três assentos individuais por compartimento. | Adequação à quantidade de assentos apresentada no wireframe e definida na DRI. |
+| 06/12/2026 | RF02, RF03, RF05, RF06 e RF07 | Alinhamento dos IDs dos elementos HTML previstos no planejamento com os identificadores presentes no index.html. | Manter a correspondência entre o planejamento JavaScript e a estrutura HTML atual. |
 
 ## 12. Histórico de alterações
 
@@ -185,3 +186,4 @@ Registro das mudanças significativas entre o planejamento e a implementação.
 |---|---|---|---|
 | 03/12/2026 | 1.0 | Criação do planejamento inicial JavaScript, com a tabela de planejamento de RF02, RF03, RF05, RF06 e RF07. | Planejar as funcionalidades antes da implementação. |
 | 04/12/2026 | 1.1 | Atualização da quantidade de assentos para 108 e definição de identificadores individuais para os assentos dos camarotes. | Alinhar o planejamento à DRI atualizada e ao wireframe v0. |
+| 06/12/2026 | 1.2 | Alinhamento dos identificadores HTML previstos no planejamento com a estrutura atual do projeto. | Evitar divergências entre o planejamento e a implementação JavaScript. |

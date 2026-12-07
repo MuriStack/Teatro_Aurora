@@ -202,3 +202,50 @@ footer {
     color: #e0c9a0;
     text-align: center;
 }
+
+.informacoes-selecao,
+.legenda-assentos,
+.detalhes-selecao {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #a77b3b;
+}
+
+.resumo-selecao h4 {
+    color: #d4af65;
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.resumo-selecao p {
+    color: #e0c9a0;
+    margin-bottom: 10px;
+}
+
+.legenda-disponivel,
+.legenda-selecionado,
+.legenda-ocupado {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    margin-right: 8px;
+    border: 1px solid #a77b3b;
+    border-radius: 3px;
+}
+
+.legenda-disponivel {
+    background-color: #31543a;
+}
+
+.legenda-selecionado {
+    background-color: #a77b3b;
+}
+
+.legenda-ocupado {
+    background-color: #55504b;
+}
+
+#mensagens {
+    margin-top: 15px;
+    color: #d4af65;
+}

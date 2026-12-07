@@ -221,8 +221,30 @@
 
                 <aside class="resumo-selecao">
                     <h3>Resumo da seleção</h3>
-                    <p>Assentos selecionados: <span id="quantidade-assentos">0</span></p>
-                    <div id="lista-assentos"></div>
+
+                    <p>Confira os assentos escolhidos para sua apresentação.</p>
+
+                    <div class="informacoes-selecao">
+                        <h4>Como selecionar</h4>
+                        <p>Clique em um assento disponível para selecioná-lo.</p>
+                        <p>Clique novamente para removê-lo da seleção.</p>
+                    </div>
+
+                    <div class="legenda-assentos">
+                        <h4>Legenda</h4>
+                        <p><span class="legenda-disponivel"></span> Disponível</p>
+                        <p><span class="legenda-selecionado"></span> Selecionado</p>
+                        <p><span class="legenda-ocupado"></span> Ocupado</p>
+                    </div>
+
+                    <div class="detalhes-selecao">
+                        <h4>Seus assentos</h4>
+                        <p>Quantidade selecionada: <span id="quantidade-assentos">0</span></p>
+                        <div id="lista-assentos"></div>
+                    </div>
+
+                    <div id="mensagens"></div>
+
                     <button type="button" id="limpar-selecao">Limpar seleção</button>
                 </aside>
 

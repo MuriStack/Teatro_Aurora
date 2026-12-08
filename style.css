@@ -50,7 +50,7 @@ main p {
 .layout-teatro {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
+    justify-content: safe center;
     align-items: flex-start;
     gap: 30px;
 }
@@ -272,4 +272,22 @@ footer {
     border-top: 2px solid #a77b3b;
     color: #e0c9a0;
     text-align: center;
+}
+
+@media (max-width: 1100px) {
+    .setor-camarotes {
+        width: 160px;
+        min-width: 160px;
+    }
+
+    .setores-centrais {
+        width: auto;
+        min-width: 0;
+    }
+
+    .mapa-teatro .assento {
+        width: 32px;
+        height: 32px;
+        margin: 3px;
+    }
 }

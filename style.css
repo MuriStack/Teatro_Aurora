@@ -2,22 +2,12 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-}
-
-html {
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-}
-
-html::-webkit-scrollbar {
-    display: none;
+    font-family: Arial, Helvetica, sans-serif;
 }
 
 body {
     display: flex;
     flex-direction: column;
-    min-height: 100vh;
-    font-family: Georgia, 'Times New Roman', serif;
     background-color: #17100e;
     color: #f5e6c8;
 }
@@ -42,7 +32,6 @@ header p {
 }
 
 main {
-    flex-grow: 1;
     padding: 30px 20px 30px;
     text-align: center;
 }
@@ -77,11 +66,13 @@ main p {
     border: 3px solid #a77b3b;
     color: #f5e6c8;
     text-align: center;
+    border-radius: 10px;
 }
 
 .palco h3 {
     font-size: 22px;
     letter-spacing: 5px;
+    font-weight: bold;
 }
 
 .mapa-teatro {
@@ -129,10 +120,6 @@ main p {
     margin-bottom: 12px;
 }
 
-.setor-mezanino .fileira:last-child {
-    margin-bottom: 0;
-}
-
 .identificacao-fileira {
     display: inline-block;
     width: 25px;
@@ -147,7 +134,6 @@ main p {
     margin: 4px;
     border: 1px solid #a77b3b;
     border-radius: 6px;
-    font-family: Georgia, 'Times New Roman', serif;
     font-size: 12px;
     cursor: pointer;
 }
@@ -169,10 +155,7 @@ main p {
     padding: 15px;
     border: 2px solid #a77b3b;
     background-color: #241613;
-}
-
-.camarote:last-child {
-    margin-bottom: 0;
+    border-radius: 10px;
 }
 
 .camarote h5 {
@@ -189,7 +172,6 @@ main p {
     border-radius: 6px;
     background-color: #31543a;
     color: #f5e6c8;
-    font-family: Georgia, 'Times New Roman', serif;
     font-size: 12px;
     cursor: pointer;
 }
@@ -203,6 +185,7 @@ main p {
     padding: 20px;
     background-color: #241613;
     border: 2px solid #a77b3b;
+    border-radius: 10px;
 }
 
 .resumo-selecao h3 {
@@ -279,11 +262,11 @@ main p {
     border-radius: 4px;
     background-color: #4a1e1e;
     color: #f5e6c8;
-    font-family: Georgia, 'Times New Roman', serif;
     cursor: pointer;
 }
 
 footer {
+    margin-top: 70px;
     padding: 20px;
     background-color: #241613;
     border-top: 2px solid #a77b3b;

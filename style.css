@@ -49,10 +49,10 @@ main p {
 
 .layout-teatro {
     display: flex;
-    align-items: flex-start;
+    flex-wrap: wrap;
     justify-content: center;
+    align-items: flex-start;
     gap: 30px;
-    padding-left: 310px;
 }
 
 .area-teatro {

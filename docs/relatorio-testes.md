@@ -7,16 +7,16 @@
 | **Aplicação** | Teatro Aurora |
 | **Documento** | Relatório de validação, testes e correções |
 | **Criação** | 07/12/2026 |
-| **Última atualização** | 07/12/2026 |
-| **Versão do documento** | 1.0 |
-| **Versão testada** | Commit `c43fd23` (HTML e CSS, sem JavaScript) |
+| **Última atualização** | 08/12/2026 |
+| **Versão do documento** | 1.1 |
+| **Versão testada** | Commit `03f18c4` (HTML e CSS, sem JavaScript) |
 | **Referências** | [DRI](DRI.md) · [Planejamento JavaScript](planejamento-js.md) · [Wireframe v0](wireframe.png) |
 
 ## 2. Objetivo
 
 Este relatório registra os testes realizados na aplicação, comparando o resultado obtido com o resultado esperado para cada requisito funcional da DRI.
 
-Esta primeira versão foi feita com a aplicação existente em 07/12/2026, que possui apenas HTML e CSS. Os testes que dependem do JavaScript estão registrados como **Não executado** e serão realizados após a implementação do `script.js`.
+A versão 1.0 foi feita com a aplicação existente em 07/12/2026 (commit `c43fd23`). Na versão 1.1, os testes foram executados novamente em 08/12/2026 com o commit `03f18c4`. As duas versões possuem apenas HTML e CSS. Os testes que dependem do JavaScript estão registrados como **Não executado** e serão realizados após a implementação do `script.js`.
 
 ## 3. Como os testes foram realizados
 
@@ -35,11 +35,11 @@ Esta primeira versão foi feita com a aplicação existente em 07/12/2026, que p
 
 | ID | RF | Data | Procedimento | Esperado | Obtido | Situação | Responsável |
 |---|---|---|---|---|---|---|---|
-| **T01** | RF01 | 07/12/2026 | Abrir a página e contar os assentos e seus identificadores (`data-id`). | 108 assentos, cada um com identificação única. | 108 assentos e 108 identificadores diferentes. Nenhum assento sem identificação. | Aprovado | Francisco Wilson |
-| **T02** | RF01 | 07/12/2026 | Comparar os identificadores com o padrão da DRI (seção 5.2). | A1 a E12, CE1-1 a CE4-3, CD1-1 a CD4-3, MA1 a MB12. | Todos os identificadores estão presentes. Nenhum está faltando ou fora do padrão. | Aprovado | Francisco Wilson |
-| **T03** | RF04 | 07/12/2026 | Abrir a página e verificar os setores do teatro. | Palco, plateia, camarotes esquerdos, camarotes direitos e mezanino visíveis. | Todos os setores aparecem. Camarotes nas laterais; plateia e mezanino no centro; palco acima. | Aprovado | Francisco Wilson |
-| **T04** | RF04 | 07/12/2026 | Contar os assentos de cada setor. | Plateia 60, camarotes esquerdos 12, camarotes direitos 12, mezanino 24. | Plateia 60, camarotes esquerdos 12, camarotes direitos 12, mezanino 24. | Aprovado | Francisco Wilson |
-| **T05** | RF05 | 07/12/2026 | Abrir a página e verificar o contador antes de qualquer seleção. | "Assentos selecionados: 0". | "Assentos selecionados: 0". | Aprovado | Francisco Wilson |
+| **T01** | RF01 | 08/12/2026 | Abrir a página e contar os assentos e seus identificadores (`data-id`). | 108 assentos, cada um com identificação única. | 108 assentos e 108 identificadores diferentes. Nenhum assento sem identificação. | Aprovado | Francisco Wilson |
+| **T02** | RF01 | 08/12/2026 | Comparar os identificadores com o padrão da DRI (seção 5.2). | A1 a E12, CE1-1 a CE4-3, CD1-1 a CD4-3, MA1 a MB12. | Todos os identificadores estão presentes. Nenhum está faltando ou fora do padrão. | Aprovado | Francisco Wilson |
+| **T03** | RF04 | 08/12/2026 | Abrir a página e verificar os setores do teatro. | Palco, plateia, camarotes esquerdos, camarotes direitos e mezanino visíveis. | Todos os setores aparecem. Camarotes nas laterais; plateia e mezanino no centro; palco acima. | Aprovado | Francisco Wilson |
+| **T04** | RF04 | 08/12/2026 | Contar os assentos de cada setor. | Plateia 60, camarotes esquerdos 12, camarotes direitos 12, mezanino 24. | Plateia 60, camarotes esquerdos 12, camarotes direitos 12, mezanino 24. | Aprovado | Francisco Wilson |
+| **T05** | RF05 | 08/12/2026 | Abrir a página e verificar o contador antes de qualquer seleção. | O contador mostra 0 assentos selecionados. | "Quantidade selecionada: 0". Em 07/12 o texto era "Assentos selecionados: 0"; foi alterado no commit `038978e`. | Aprovado | Francisco Wilson |
 | **T06** | RF02 | — | Clicar no assento disponível A3. | A3 passa ao estado selecionado. | — | Não executado | Francisco Wilson |
 | **T07** | RF02 | — | Clicar novamente no assento A3 já selecionado. | A3 volta ao estado disponível. | — | Não executado | Francisco Wilson |
 | **T08** | RF03 | — | Clicar em um assento ocupado. | O assento permanece ocupado e aparece a mensagem "O assento X está ocupado.". | — | Não executado | Francisco Wilson |
@@ -49,8 +49,9 @@ Esta primeira versão foi feita com a aplicação existente em 07/12/2026, que p
 | **T12** | RF07 | — | Selecionar A3 e CE1-2 e verificar o resumo. | O resumo mostra os dois assentos com setor e identificação. | — | Não executado | Francisco Wilson |
 | **T13** | RF02, RF05 | — | **Limite:** clicar 10 vezes seguidas no mesmo assento disponível. | O assento termina disponível (número par de cliques) e o contador mostra 0. | — | Não executado | Francisco Wilson |
 | **T14** | RF02, RF05, RF06, RF07 | — | **Sequência:** selecionar 3 assentos, desmarcar 1, limpar a seleção e selecionar 1 novo assento. | Contador mostra 1 e o resumo mostra somente o último assento. | — | Não executado | Francisco Wilson |
-| **T15** | Geral | 07/12/2026 | Abrir a página com o console do navegador aberto (F12). | Página carrega sem erros no console. | Erro no console: o arquivo `script.js`, referenciado no `index.html`, não foi encontrado (`net::ERR_FILE_NOT_FOUND` ao abrir o arquivo localmente; 404 em servidor). | Reprovado | Francisco Wilson |
+| **T15** | Geral | 08/12/2026 | Abrir a página com o console do navegador aberto (F12). | Página carrega sem erros no console. | Erro no console: o arquivo `script.js`, referenciado no `index.html`, não foi encontrado (`net::ERR_FILE_NOT_FOUND` ao abrir o arquivo localmente; 404 em servidor). | Reprovado | Francisco Wilson |
 | **T16** | RF04 | 07/12/2026 | **Limite:** abrir a página em uma janela mais estreita (cerca de 1200 px de largura, por exemplo com o DevTools aberto ao lado). | Todos os setores continuam visíveis, sem rolagem horizontal. | Os camarotes direitos ficam cortados e aparece uma barra de rolagem horizontal. | Reprovado | Francisco Wilson |
+| **T17** | RF02, RF03 | 08/12/2026 | Abrir a página e verificar a legenda dos estados dos assentos (DRI, seção 5.3). | Legenda com os estados Disponível, Selecionado e Ocupado. | A legenda aparece no painel "Resumo da seleção" com os três estados. | Aprovado | Francisco Wilson |
 
 Os testes T06 a T14 dependem do arquivo `script.js`, que ainda não existe no repositório. O teste T08 também depende da definição dos assentos inicialmente ocupados: na versão testada, todos os 108 assentos estão como disponíveis.
 
@@ -60,12 +61,14 @@ Os testes T06 a T14 dependem do arquivo `script.js`, que ainda não existe no re
 |---|---|---|---|---|
 | **T15** | Erro ao carregar `script.js`. | O `index.html` já referencia o `script.js`, mas o arquivo ainda não foi criado. | Pendente: criação do `script.js` na implementação do JavaScript. | Pendente |
 | **T16** | Camarotes direitos cortados em janelas mais estreitas. | O mapa (camarotes esquerdos, plateia e camarotes direitos) não se ajusta quando a largura da janela diminui. | Pendente: ajuste de responsividade no CSS (DRI, seção 5.6). | Pendente |
+| **T16** (reexecução) | Além dos camarotes direitos, o painel "Resumo da seleção" também fica cortado ou fora da tela em janelas de 1200 px e 1366 px. | A largura do mapa somada à do painel lateral é maior que a largura da janela. | Pendente: ajuste de responsividade no CSS. | Pendente |
 
 ## 6. Reexecução dos testes
 
 | Teste | Data | Resultado após correção | Situação |
 |---|---|---|---|
-| — | — | Nenhuma correção realizada até o momento. | — |
+| **T15** | 08/12/2026 | O erro continua: o `script.js` ainda não existe no repositório. | Reprovado |
+| **T16** | 08/12/2026 | Com o DevTools aberto ao lado (janela com cerca de 1200 px), os camarotes direitos continuam cortados e o painel "Resumo da seleção" fica fora da tela, sendo necessário usar a rolagem horizontal. Em 1366 px (tamanho comum de notebook), o painel também fica cortado. | Reprovado |
 
 ## 7. Conclusão da equipe
 
@@ -75,7 +78,7 @@ Os testes T06 a T14 dependem do arquivo `script.js`, que ainda não existe no re
 Ainda em levantamento. Nesta etapa, a principal limitação foi testar a aplicação antes da implementação do JavaScript, o que permitiu validar apenas a estrutura e a organização visual.
 
 **Problemas identificados e corrigidos:**
-Foram identificados o erro de carregamento do `script.js` (T15), que deverá ser resolvido com a criação do arquivo, e o corte dos camarotes direitos em janelas mais estreitas (T16). Nenhuma correção foi realizada até o momento.
+Foram identificados o erro de carregamento do `script.js` (T15), que deverá ser resolvido com a criação do arquivo, e o corte de partes da página em janelas mais estreitas (T16). Na reexecução de 08/12/2026, o problema continuou: os camarotes direitos e o painel "Resumo da seleção" ficam cortados em janelas de 1200 px e 1366 px.
 
 **Funcionalidades com limitações ou não implementadas:**
 - Seleção e desmarcação de assentos (RF02).
@@ -83,7 +86,7 @@ Foram identificados o erro de carregamento do `script.js` (T15), que deverá ser
 - Atualização automática do contador (RF05). Apenas o valor inicial foi verificado.
 - Limpeza da seleção (RF06). O botão existe, mas ainda não possui funcionamento.
 - Resumo com os assentos escolhidos (RF07). A área existe, mas ainda não é preenchida.
-- A legenda dos estados (DRI, seção 5.3) e a área de mensagens previstas no wireframe v0 ainda não aparecem na página.
+- A legenda dos estados foi adicionada (T17). A área de mensagens (`#mensagens`) já existe, mas só será preenchida pelo JavaScript (RF03 e RF06).
 
 **O que a equipe aprendeu:**
 A ser preenchido ao final do desenvolvimento.
@@ -93,3 +96,4 @@ A ser preenchido ao final do desenvolvimento.
 | Data | Versão | Alteração | Motivo |
 |---|---|---|---|
 | 07/12/2026 | 1.0 | Criação do relatório, com os testes de RF01, RF04 e RF05 executados, dois problemas registrados (T15 e T16) e os demais testes planejados. | Iniciar a validação da aplicação com a versão disponível. |
+| 08/12/2026 | 1.1 | Reexecução dos testes no commit `03f18c4`, atualização do T05, novo teste T17 (legenda) e registro da reexecução de T15 e T16. | Acompanhar as alterações de HTML e CSS feitas em 07/12/2026. |

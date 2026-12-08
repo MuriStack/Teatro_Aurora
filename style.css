@@ -31,6 +31,7 @@ header p {
 
 main {
     padding: 40px 20px;
+    text-align: center;
 }
 
 main h2 {
@@ -47,22 +48,22 @@ main p {
 .layout-teatro {
     display: flex;
     align-items: flex-start;
+    justify-content: center;
     gap: 30px;
+    padding-left: 310px;
 }
 
 .area-teatro {
-    width: 1100px;
     text-align: center;
 }
 
 .palco {
-    width: 700px;
-    margin-left: 180px;
-    margin-bottom: 40px;
+    margin: 0 0 40px;
     padding: 25px;
     background-color: #4a1e1e;
     border: 3px solid #a77b3b;
     color: #f5e6c8;
+    text-align: center;
 }
 
 .palco h3 {
@@ -78,10 +79,8 @@ main p {
 }
 
 .setores-centrais {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
     width: 620px;
+    text-align: center;
 }
 
 .setor-plateia {

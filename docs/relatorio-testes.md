@@ -8,15 +8,15 @@
 | **Documento** | Relatório de validação, testes e correções |
 | **Criação** | 07/12/2026 |
 | **Última atualização** | 08/12/2026 |
-| **Versão do documento** | 1.2 |
-| **Versão testada** | Commit `e41dc59` (HTML e CSS, sem JavaScript) |
+| **Versão do documento** | 1.3 |
+| **Versão testada** | Commit `1f00962` (HTML e CSS, sem JavaScript) |
 | **Referências** | [DRI](DRI.md) · [Planejamento JavaScript](planejamento-js.md) · [Wireframe v0](wireframe.png) |
 
 ## 2. Objetivo
 
 Este relatório registra os testes realizados na aplicação, comparando o resultado obtido com o resultado esperado para cada requisito funcional da DRI.
 
-A versão 1.0 foi feita com a aplicação existente em 07/12/2026 (commit `c43fd23`). Na versão 1.1, os testes foram executados novamente em 08/12/2026 com o commit `03f18c4`. Na versão 1.2, o T16 foi reexecutado após o commit `e41dc59`, e os demais testes já executados foram repetidos para verificar se a alteração não prejudicou outras partes. As duas versões possuem apenas HTML e CSS. Os testes que dependem do JavaScript estão registrados como **Não executado** e serão realizados após a implementação do `script.js`.
+A versão 1.0 foi feita com a aplicação existente em 07/12/2026 (commit `c43fd23`). Na versão 1.1, os testes foram executados novamente em 08/12/2026 com o commit `03f18c4`. Na versão 1.2, o T16 foi reexecutado após o commit `e41dc59`, e os demais testes já executados foram repetidos para verificar se a alteração não prejudicou outras partes. Na versão 1.3, o T16 foi reexecutado após o commit `1f00962`. As duas versões possuem apenas HTML e CSS. Os testes que dependem do JavaScript estão registrados como **Não executado** e serão realizados após a implementação do `script.js`.
 
 ## 3. Como os testes foram realizados
 
@@ -62,7 +62,7 @@ Os testes T06 a T14 dependem do arquivo `script.js`, que ainda não existe no re
 | **T15** | Erro ao carregar `script.js`. | O `index.html` já referencia o `script.js`, mas o arquivo ainda não foi criado. | Pendente: criação do `script.js` na implementação do JavaScript. | Pendente |
 | **T16** | Camarotes direitos cortados em janelas mais estreitas. | O mapa (camarotes esquerdos, plateia e camarotes direitos) não se ajusta quando a largura da janela diminui. | Removido o `padding-left: 310px` do `.layout-teatro` e adicionados `flex-wrap: wrap` e `justify-content: center`. | `e41dc59` |
 | **T16** (reexecução) | Além dos camarotes direitos, o painel "Resumo da seleção" também fica cortado ou fora da tela em janelas de 1200 px e 1366 px. | A largura do mapa somada à do painel lateral é maior que a largura da janela. | Mesma correção: com `flex-wrap: wrap`, o painel passa para baixo do mapa quando não há espaço ao lado. | `e41dc59` |
-| **T16** (2ª reexecução) | Em uma janela de 982 px, o mapa é cortado dos dois lados; os camarotes esquerdos ficam fora da tela, sem rolagem. | O mapa tem largura fixa de 1060 px (`.setores-centrais` com `min-width: 620px` e camarotes com 200 px). Como o `.layout-teatro` usa `justify-content: center`, a parte que sobra vai para os dois lados, e a da esquerda não pode ser alcançada pela rolagem. | Pendente: usar `justify-content: safe center` e reduzir o mapa em telas de até 1100 px com `@media`. | Pendente |
+| **T16** (2ª reexecução) | Em uma janela de 982 px, o mapa é cortado dos dois lados; os camarotes esquerdos ficam fora da tela, sem rolagem. | O mapa tem largura fixa de 1060 px (`.setores-centrais` com `min-width: 620px` e camarotes com 200 px). Como o `.layout-teatro` usa `justify-content: center`, a parte que sobra vai para os dois lados, e a da esquerda não pode ser alcançada pela rolagem. | Trocado `justify-content: center` por `safe center` no `.layout-teatro` e adicionado `@media (max-width: 1100px)`, que reduz os camarotes para 160 px, libera a largura de `.setores-centrais` e diminui os assentos para 32 px. | `1f00962` |
 
 ## 6. Reexecução dos testes
 
@@ -72,6 +72,8 @@ Os testes T06 a T14 dependem do arquivo `script.js`, que ainda não existe no re
 | **T16** | 08/12/2026 | Com o DevTools aberto ao lado (janela com cerca de 1200 px), os camarotes direitos continuam cortados e o painel "Resumo da seleção" fica fora da tela, sendo necessário usar a rolagem horizontal. Em 1366 px (tamanho comum de notebook), o painel também fica cortado. | Reprovado |
 | **T16** | 08/12/2026 | Após o commit `e41dc59`: o painel "Resumo da seleção" passou a ficar abaixo do mapa quando não há espaço ao lado. Porém, com o DevTools aberto (página com 982 px de largura), o mapa continua mais largo que a janela (1014 px): os camarotes direitos ficam cortados e os camarotes esquerdos ficam 47 px para fora da tela, à esquerda, sem possibilidade de rolagem até eles. | Reprovado |
 | T01 a T05 e T17 | 08/12/2026 | Repetidos após o commit `e41dc59`: 108 assentos com identificação única, setores e quantidades corretos, contador em 0 e legenda visível. A alteração não prejudicou essas partes. | Aprovado |
+| **T16** | 08/12/2026 | Após o commit `1f00962`: com o DevTools aberto, na versão publicada no GitHub Pages, a janela e a página têm 966 px de largura, ou seja, a página cabe inteira; os camarotes esquerdos começam a 31 px da borda esquerda. Os camarotes esquerdos e direitos aparecem completos, cada fileira e cada camarote continuam em uma única linha e não há rolagem horizontal. Em 1366 px e 1920 px o layout continua igual ao anterior. | Aprovado |
+| T01 a T05 e T17 | 08/12/2026 | Repetidos após o commit `1f00962`: 108 assentos com identificação única, setores e quantidades corretos, contador em 0 e legenda visível. | Aprovado |
 
 ## 7. Conclusão da equipe
 
@@ -81,7 +83,7 @@ Os testes T06 a T14 dependem do arquivo `script.js`, que ainda não existe no re
 Ainda em levantamento. Nesta etapa, a principal limitação foi testar a aplicação antes da implementação do JavaScript, o que permitiu validar apenas a estrutura e a organização visual.
 
 **Problemas identificados e corrigidos:**
-Foram identificados o erro de carregamento do `script.js` (T15), que deverá ser resolvido com a criação do arquivo, e o corte de partes da página em janelas mais estreitas (T16). Na primeira reexecução, em 08/12/2026, o problema continuou. O commit `e41dc59` resolveu o corte do painel "Resumo da seleção", mas o T16 continuou reprovado: em uma janela de 982 px, o mapa (1060 px de largura fixa) é cortado dos dois lados. A nova correção, com ajuste do tamanho do mapa em telas menores, ainda está pendente.
+Foram identificados o erro de carregamento do `script.js` (T15), que deverá ser resolvido com a criação do arquivo, e o corte de partes da página em janelas mais estreitas (T16). Na primeira reexecução, em 08/12/2026, o problema continuou. O commit `e41dc59` resolveu o corte do painel "Resumo da seleção", mas o T16 continuou reprovado: em uma janela de 982 px, o mapa (1060 px de largura fixa) é cortado dos dois lados. Após a segunda correção (commit `1f00962`), o T16 foi aprovado: em 982 px, 1366 px e 1920 px a página aparece inteira, sem corte e sem rolagem horizontal.
 
 **Funcionalidades com limitações ou não implementadas:**
 - Seleção e desmarcação de assentos (RF02).
@@ -101,3 +103,4 @@ A ser preenchido ao final do desenvolvimento.
 | 07/12/2026 | 1.0 | Criação do relatório, com os testes de RF01, RF04 e RF05 executados, dois problemas registrados (T15 e T16) e os demais testes planejados. | Iniciar a validação da aplicação com a versão disponível. |
 | 08/12/2026 | 1.1 | Reexecução dos testes no commit `03f18c4`, atualização do T05, novo teste T17 (legenda) e registro da reexecução de T15 e T16. | Acompanhar as alterações de HTML e CSS feitas em 07/12/2026. |
 | 08/12/2026 | 1.2 | Registro da correção do T16 (commit `e41dc59`), nova reexecução do T16 (ainda reprovado em 982 px) e repetição dos testes T01 a T05 e T17. | Verificar a correção do T16 e se outras partes não foram prejudicadas. |
+| 08/12/2026 | 1.3 | Registro da segunda correção do T16 (commit `1f00962`) e reexecução do T16, agora aprovado. | Confirmar a correção do T16 em telas menores. |

@@ -6,19 +6,12 @@ var limparSelecaoBtn = document.getElementById('limpar-selecao');
 var assentosSelecionados = [];
 
 function atualizarResumo() {
-
     quantidadeAssentosSpan.textContent = assentosSelecionados.length;
-    listaAssentosDiv.innerHTML = '';
 
     if (assentosSelecionados.length == 0) {
-        listaAssentosDiv.innerHTML = '<p>Nenhum assento selecionado.</p>';
-        return;
-    }
-
-    for (var i = 0; i < assentosSelecionados.length; i++) {
-        var p = document.createElement('p');
-        p.textContent = 'Assento selecionado: ' + assentosSelecionados[i];
-        listaAssentosDiv.appendChild(p);
+        listaAssentosDiv.textContent = 'Nenhum assento selecionado.';
+    } else {
+        listaAssentosDiv.textContent = assentosSelecionados.join(', ');
     }
 }
 
@@ -27,22 +20,17 @@ for (var i = 0; i < assentos.length; i++) {
 
     assento.addEventListener('click', function() {
         var assentoId = this.dataset.id;
-        var indice;
-        var encontrado = false;
+        var indice = assentosSelecionados.indexOf(assentoId);
 
-        for (var j = 0; j < assentosSelecionados.length; j++) {
-            if (assentosSelecionados[j] == assentoId) {
-
-                assentosSelecionados.splice(j, 1);
-                assento.classList.remove('selecionado');
-                encontrado = true;
-                break;
-            }
-        }
-
-        if (encontrado == false) {
+        if (indice != -1) {
+            assentosSelecionados.splice(indice, 1);
+            this.classList.remove('selecionado');
+            this.textContent = this.dataset.numero;
+        } else {
+            this.dataset.numero = this.textContent;
             assentosSelecionados.push(assentoId);
-            assento.classList.add('selecionado');
+            this.classList.add('selecionado');
+            this.textContent = 'X';
         }
 
         atualizarResumo();
@@ -54,7 +42,11 @@ limparSelecaoBtn.addEventListener('click', function() {
 
     for (var i = 0; i < assentos.length; i++) {
         assentos[i].classList.remove('selecionado');
+        if (assentos[i].dataset.numero) {
+            assentos[i].textContent = assentos[i].dataset.numero;
+        }
     }
+
     atualizarResumo();
 });
 

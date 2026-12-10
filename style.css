@@ -291,3 +291,8 @@ footer {
         margin: 3px;
     }
 }
+.assento.selecionado {
+    background-color: #a77b3b;
+    color: #17100e;
+    font-weight: bold;
+}

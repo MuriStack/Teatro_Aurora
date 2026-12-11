@@ -4,8 +4,8 @@ var quantidadeAssentosSpan = document.getElementById('quantidade-assentos');
 var limparSelecaoBtn = document.getElementById('limpar-selecao');
 
 var assentosSelecionados = [];
-function atualizarResumo() {
 
+function atualizarResumo() {
     quantidadeAssentosSpan.textContent = assentosSelecionados.length;
     listaAssentosDiv.innerHTML = '';
 
@@ -16,31 +16,25 @@ function atualizarResumo() {
 
     for (var i = 0; i < assentosSelecionados.length; i++) {
         var p = document.createElement('p');
-        p.textContent = 'Assento selecionado: ' + assentosSelecionados[i];
+
+        var assentoId = assentosSelecionados[i].dataset.id || assentosSelecionados[i].id || assentosSelecionados[i].textContent.trim();
+
+        p.textContent = 'Assento selecionado: ' + assentoId;
         listaAssentosDiv.appendChild(p);
     }
 }
 
 for (var i = 0; i < assentos.length; i++) {
-    var assento = assentos[i];
+    assentos[i].addEventListener('click', function() {
 
-    assento.addEventListener('click', function() {
-        var assentoId = this.dataset.id;
-        var indice;
-        var encontrado = false;
+        var indice = assentosSelecionados.indexOf(this);
 
-        for (var j = 0; j < assentosSelecionados.length; j++) {
-            if (assentosSelecionados[j] == assentoId) {
-                assentosSelecionados.splice(j, 1);
-                assento.classList.remove('selecionado');
-                encontrado = true;
-                break;
-            }
-        }
-
-        if (encontrado == false) {
-            assentosSelecionados.push(assentoId);
-            assento.classList.add('selecionado');
+        if (indice !== -1) {
+            assentosSelecionados.splice(indice, 1);
+            this.classList.remove('selecionado');
+        } else {
+            assentosSelecionados.push(this);
+            this.classList.add('selecionado');
         }
 
         atualizarResumo();
@@ -48,11 +42,13 @@ for (var i = 0; i < assentos.length; i++) {
 }
 
 limparSelecaoBtn.addEventListener('click', function() {
+
+    for (var i = 0; i < assentosSelecionados.length; i++) {
+        assentosSelecionados[i].classList.remove('selecionado');
+    }
+
     assentosSelecionados = [];
 
-    for (var i = 0; i < assentos.length; i++) {
-        assentos[i].classList.remove('selecionado');
-    }
     atualizarResumo();
 });
 

@@ -7,9 +7,9 @@
 | **Aplicação** | Teatro Aurora |
 | **Documento** | Relatório de validação, testes e correções |
 | **Criação** | 07/12/2026 |
-| **Última atualização** | 09/12/2026 |
-| **Versão do documento** | 1.4 |
-| **Versão testada** | Commit `60a4fd4` (HTML, CSS e JavaScript) |
+| **Última atualização** | 12/12/2026 |
+| **Versão do documento** | 1.5 |
+| **Versão testada** | Commit `38526b2` (HTML, CSS e JavaScript) |
 | **Referências** | [DRI](DRI.md) · [Planejamento JavaScript](planejamento-js.md) · [Wireframe v0](wireframe.png) |
 
 ## 2. Objetivo
@@ -19,6 +19,8 @@ Este relatório registra os testes realizados na aplicação, comparando o resul
 A versão 1.0 foi feita com a aplicação existente em 07/12/2026 (commit `c43fd23`). Na versão 1.1, os testes foram executados novamente em 08/12/2026 com o commit `03f18c4`. Na versão 1.2, o T16 foi reexecutado após o commit `e41dc59`, e os demais testes já executados foram repetidos para verificar se a alteração não prejudicou outras partes. Na versão 1.3, o T16 foi reexecutado após o commit `1f00962`. As versões 1.0 a 1.3 testaram apenas HTML e CSS.
 
 Na versão 1.4, após o commit `60a4fd4`, que adicionou o `script.js`, foram executados os testes de JavaScript (T06 a T14), o T15 foi reexecutado e os demais testes foram repetidos.
+
+Na versão 1.5, após os commits `f53a971` (cor do assento selecionado) e `38526b2` (correção da seleção no JavaScript), os testes T06 a T14 foram reexecutados em 12/12/2026 e os demais testes foram repetidos.
 
 ## 3. Como os testes foram realizados
 
@@ -56,7 +58,7 @@ Na versão 1.4, após o commit `60a4fd4`, que adicionou o `script.js`, foram exe
 | **T16** | RF04 | 07/12/2026 | **Limite:** abrir a página em uma janela mais estreita (cerca de 1200 px de largura, por exemplo com o DevTools aberto ao lado). | Todos os setores continuam visíveis, sem rolagem horizontal. | Os camarotes direitos ficam cortados e aparece uma barra de rolagem horizontal. | Reprovado | Francisco Wilson |
 | **T17** | RF02, RF03 | 08/12/2026 | Abrir a página e verificar a legenda dos estados dos assentos (DRI, seção 5.3). | Legenda com os estados Disponível, Selecionado e Ocupado. | A legenda aparece no painel "Resumo da seleção" com os três estados. | Aprovado | Francisco Wilson |
 
-Os testes T06 a T14 foram executados em 09/12/2026, após o commit `60a4fd4`. Os resultados de T15 e T16 após as correções estão na seção 6.
+Os testes T06 a T14 foram executados em 09/12/2026, após o commit `60a4fd4`. Os resultados de T15 e T16 após as correções, e a reexecução de T06 a T14 em 12/12/2026, estão na seção 6.
 
 ## 5. Problemas e correções
 
@@ -67,7 +69,7 @@ Os testes T06 a T14 foram executados em 09/12/2026, após o commit `60a4fd4`. Os
 | **T16** | Camarotes direitos cortados em janelas mais estreitas. | O mapa (camarotes esquerdos, plateia e camarotes direitos) não se ajusta quando a largura da janela diminui. | Removido o `padding-left: 310px` do `.layout-teatro` e adicionados `flex-wrap: wrap` e `justify-content: center`. | `e41dc59` |
 | **T16** (reexecução) | Além dos camarotes direitos, o painel "Resumo da seleção" também fica cortado ou fora da tela em janelas de 1200 px e 1366 px. | A largura do mapa somada à do painel lateral é maior que a largura da janela. | Mesma correção: com `flex-wrap: wrap`, o painel passa para baixo do mapa quando não há espaço ao lado. | `e41dc59` |
 | **T16** (2ª reexecução) | Em uma janela de 982 px, o mapa é cortado dos dois lados; os camarotes esquerdos ficam fora da tela, sem rolagem. | O mapa tem largura fixa de 1060 px (`.setores-centrais` com `min-width: 620px` e camarotes com 200 px). Como o `.layout-teatro` usa `justify-content: center`, a parte que sobra vai para os dois lados, e a da esquerda não pode ser alcançada pela rolagem. | Trocado `justify-content: center` por `safe center` no `.layout-teatro` e adicionado `@media (max-width: 1100px)`, que reduz os camarotes para 160 px, libera a largura de `.setores-centrais` e diminui os assentos para 32 px. | `1f00962` |
-| **T06**, **T07** | O assento clicado não muda de cor. A classe `selecionado` é colocada e retirada sempre no CD4-3, o último assento da página. | 1) No `script.js`, o evento de clique usa `assento.classList`, mas `assento` é a variável do laço `for` (declarada com `var`) e, depois do laço, vale o último assento (CD4-3). O correto é `this.classList`. 2) O `style.css` só define a cor das marcações da legenda (`.legenda-selecionado`); não há regra para `.assento.selecionado`, então nenhum assento muda de cor. | Pendente: trocar `assento.classList` por `this.classList` no `script.js` e criar a regra `.assento.selecionado` no `style.css`, com a mesma cor da legenda. | Pendente |
+| **T06**, **T07** | O assento clicado não muda de cor. A classe `selecionado` é colocada e retirada sempre no CD4-3, o último assento da página. | 1) No `script.js`, o evento de clique usa `assento.classList`, mas `assento` é a variável do laço `for` (declarada com `var`) e, depois do laço, vale o último assento (CD4-3). O correto é `this.classList`. 2) O `style.css` só define a cor das marcações da legenda (`.legenda-selecionado`); não há regra para `.assento.selecionado`, então nenhum assento muda de cor. | Criada a regra `.assento.selecionado` no `style.css`, com a mesma cor da legenda (`#a77b3b`). No `script.js`, o evento de clique passou a usar `this.classList`, e a lista de selecionados passou a guardar o próprio botão do assento. | `f53a971`, `38526b2` |
 | **T08** | Não é possível testar o bloqueio de assentos ocupados. | Nenhum assento foi definido como ocupado, e o `script.js` não verifica a classe `ocupado` nem exibe mensagens em `#mensagens`. | Pendente: definir os assentos inicialmente ocupados (DRI, seção 7) e implementar a verificação e a mensagem do RF03, como previsto no planejamento JavaScript. | Pendente |
 | **T11** | Ao clicar em "Limpar seleção" sem assentos selecionados, nenhuma mensagem aparece em resposta. | O clique em "Limpar seleção" não verifica se há assentos selecionados e não usa a área `#mensagens`; a função `mostrarMensagem()` prevista no planejamento JavaScript não foi criada. | Pendente: verificar se a lista está vazia antes de limpar e, nesse caso, exibir "Nenhum assento selecionado." em `#mensagens` (RF06). | Pendente |
 | **T12** | O resumo não mostra o setor dos assentos. | A função `atualizarResumo()` mostra apenas o identificador (`data-id`). | Pendente: mostrar o setor junto com o identificador (por exemplo, "Plateia – A3" e "Camarote – CE1-2"), como previsto no planejamento JavaScript (RF07). | Pendente |
@@ -85,10 +87,20 @@ Os testes T06 a T14 foram executados em 09/12/2026, após o commit `60a4fd4`. Os
 | **T15** | 08/12/2026 | Após o commit `1f00962`, na versão publicada no GitHub Pages: o console mostra dois erros 404, um do `script.js` (ainda não criado) e outro do `favicon.ico`. | Reprovado |
 | **T15** | 09/12/2026 | Após os commits `81c30dd` e `60a4fd4`: a página carrega sem erros no console; `style.css` e `script.js` são carregados com sucesso (status 200). | Aprovado |
 | T01 a T05, T16 e T17 | 09/12/2026 | Repetidos após o commit `60a4fd4`: 108 assentos com identificação única, setores e quantidades corretos, contador em 0 e legenda visível. Em uma janela de 982 px, a página tem 967 px de largura, sem rolagem horizontal, e os camarotes esquerdos começam a 31 px da borda. O JavaScript não prejudicou essas partes. | Aprovado |
+| **T06** | 12/12/2026 | Após os commits `f53a971` e `38526b2`: ao clicar no A3, o próprio A3 muda da cor de disponível (verde) para a cor de selecionado (dourado, a mesma da legenda). O contador mostra 1, o resumo mostra "Assento selecionado: A3" e somente o A3 tem a classe `selecionado`. | Aprovado |
+| **T07** | 12/12/2026 | Ao clicar novamente no A3, ele volta à cor de disponível, perde a classe `selecionado`, o contador volta a 0 e o resumo mostra "Nenhum assento selecionado.". | Aprovado |
+| **T08** | 12/12/2026 | Continua sem assentos ocupados: os 108 assentos estão como disponíveis. O `script.js` não verifica a classe `ocupado` e a área `#mensagens` continua vazia. | Reprovado |
+| **T09** | 12/12/2026 | "Quantidade selecionada: 3". O resumo mostra A3, B5 e MA1, e os três assentos ficam com a cor de selecionado. | Aprovado |
+| **T10** | 12/12/2026 | O contador volta a 0, o resumo mostra "Nenhum assento selecionado." e os três assentos voltam à cor de disponível. A observação da versão 1.4 sobre a cor foi confirmada. | Aprovado |
+| **T11** | 12/12/2026 | Nada muda, mas continua sem mensagem em resposta ao clique: a área `#mensagens` permanece vazia. | Reprovado |
+| **T12** | 12/12/2026 | O resumo mostra "Assento selecionado: A3" e "Assento selecionado: CE1-2", ainda sem o setor. | Reprovado |
+| **T13** | 12/12/2026 | Após 10 cliques no A3, o contador mostra 0, o resumo mostra "Nenhum assento selecionado." e o A3 termina com a cor de disponível. | Aprovado |
+| **T14** | 12/12/2026 | Com A3, B5 e C7 selecionados, ao desmarcar o B5 somente ele volta à cor de disponível; A3 e C7 continuam selecionados e no resumo. Ao final, o contador mostra 1 e o resumo mostra somente "Assento selecionado: D1". | Aprovado |
+| T01 a T05, T15, T16 e T17 | 12/12/2026 | Repetidos após o commit `38526b2`: 108 assentos com identificação única, setores e quantidades corretos, contador em 0 e legenda visível. O console não mostra erros e `style.css` e `script.js` são carregados com sucesso (status 200). Em uma janela de 982 px, a página tem 967 px de largura, sem rolagem horizontal, e os camarotes esquerdos começam a 31 px da borda. | Aprovado |
 
 ## 7. Conclusão da equipe
 
-> Conclusão parcial, referente à versão testada em 09/12/2026. Será atualizada até a entrega final.
+> Conclusão parcial, referente à versão testada em 12/12/2026. Será atualizada até a entrega final.
 
 **Principais dificuldades encontradas:**
 Ainda em levantamento. Até a versão 1.3, a principal limitação foi testar a aplicação antes da implementação do JavaScript, o que permitiu validar apenas a estrutura e a organização visual. Na versão 1.4, a principal dificuldade foi perceber que o contador e o resumo funcionavam, mas o assento clicado não mudava de cor. Foi necessário conferir pelo console qual assento recebia a classe `selecionado` para encontrar a causa.
@@ -96,10 +108,10 @@ Ainda em levantamento. Até a versão 1.3, a principal limitação foi testar a 
 **Problemas identificados e corrigidos:**
 Foram identificados o erro de carregamento do `script.js` (T15) e o corte de partes da página em janelas mais estreitas (T16). O commit `e41dc59` resolveu o corte do painel "Resumo da seleção", e o commit `1f00962` resolveu o corte do mapa em 982 px. O T15 foi aprovado após a criação do `script.js` (commit `60a4fd4`) e a correção do erro do `favicon.ico` (commit `81c30dd`).
 
-Nos testes de JavaScript, foram identificados quatro problemas ainda pendentes: o assento clicado não muda de cor (T06 e T07), não há assentos ocupados nem bloqueio de seleção (T08), não aparece mensagem ao limpar uma seleção vazia (T11) e o resumo não mostra o setor (T12).
+Nos testes de JavaScript da versão 1.4, foram identificados quatro problemas: o assento clicado não mudava de cor (T06 e T07), não há assentos ocupados nem bloqueio de seleção (T08), não aparece mensagem ao limpar uma seleção vazia (T11) e o resumo não mostra o setor (T12). O problema do T06 e do T07 foi corrigido pelos commits `f53a971` e `38526b2`. Os outros três continuam pendentes.
 
 **Funcionalidades com limitações ou não implementadas:**
-- Seleção e desmarcação de assentos (RF02): o contador e o resumo funcionam, mas o assento clicado não muda de cor (T06 e T07).
+- Seleção e desmarcação de assentos (RF02): funciona; o assento clicado muda de cor e volta ao estado disponível (T06, T07, T13 e T14).
 - Bloqueio de assentos ocupados (RF03): não implementado e sem assentos ocupados (T08).
 - Atualização do contador (RF05): funciona (T09, T13 e T14).
 - Limpeza da seleção (RF06): limpa o contador e o resumo (T10), mas não exibe mensagem quando não há assentos selecionados (T11).
@@ -117,3 +129,4 @@ A ser preenchido ao final do desenvolvimento.
 | 08/12/2026 | 1.2 | Registro da correção do T16 (commit `e41dc59`), nova reexecução do T16 (ainda reprovado em 982 px) e repetição dos testes T01 a T05 e T17. | Verificar a correção do T16 e se outras partes não foram prejudicadas. |
 | 08/12/2026 | 1.3 | Registro da segunda correção do T16 (commit `1f00962`) e reexecução do T16, agora aprovado. | Confirmar a correção do T16 em telas menores. |
 | 09/12/2026 | 1.4 | Execução dos testes T06 a T14 no commit `60a4fd4`, reexecução do T15 (aprovado), repetição de T01 a T05, T16 e T17 e registro de quatro problemas pendentes (T06/T07, T08, T11 e T12). O esperado do T09 passou a não depender do texto do contador, alterado no commit `038978e`. | Validar a primeira versão do JavaScript. |
+| 12/12/2026 | 1.5 | Reexecução dos testes T06 a T14 após os commits `f53a971` e `38526b2`: T06 e T07 aprovados; T08, T11 e T12 continuam reprovados. Repetição de T01 a T05, T15, T16 e T17. | Verificar a correção da seleção de assentos. |

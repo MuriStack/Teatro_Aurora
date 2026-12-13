@@ -289,3 +289,27 @@ footer {
     color: #17100e;
     font-weight: bold;
 }
+
+@media (max-width: 1100px) {
+    .mapa-teatro {
+        gap: 12px;
+    }
+
+    .camarotes-esquerda,
+    .camarotes-direita {
+        width: 160px;
+        min-width: 160px;
+    }
+
+    .setores-centrais {
+        width: 580px;
+        min-width: 580px;
+    }
+
+    .assento,
+    .camarote button {
+        width: 30px;
+        height: 30px;
+        margin: 3px;
+    }
+}

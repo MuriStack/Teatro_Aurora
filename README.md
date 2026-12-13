@@ -6,6 +6,12 @@ O Teatro Aurora é um projeto acadêmico desenvolvido para a disciplina de Desen
 
 A aplicação consiste em um sistema web interativo de visualização e reserva simulada de assentos em um teatro de arquitetura clássica, inspirado nos antigos teatros europeus.
 
+## 🌐 Acesse o projeto
+
+O site está disponível pelo GitHub Pages:
+
+[https://muristack.github.io/Teatro_Aurora/](https://muristack.github.io/Teatro_Aurora/)
+
 ## ✨ Sobre o projeto
 
 O projeto busca proporcionar uma experiência intuitiva de escolha de assentos, permitindo que o usuário visualize a estrutura do teatro, conheça seus diferentes setores e selecione os lugares disponíveis.

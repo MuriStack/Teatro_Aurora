@@ -14,14 +14,23 @@ function atualizarResumo() {
         return;
     }
 
-    for (var i = 0; i < assentosSelecionados.length; i++) {
-        var p = document.createElement('p');
+    var texto = 'Assentos selecionados: ';
 
-        var assentoId = assentosSelecionados[i].dataset.id || assentosSelecionados[i].id || assentosSelecionados[i].textContent.trim();
-
-        p.textContent = 'Assento selecionado: ' + assentoId;
-        listaAssentosDiv.appendChild(p);
+    if (assentosSelecionados.length == 1) {
+        texto = 'Assento selecionado: ';
     }
+
+    for (var i = 0; i < assentosSelecionados.length; i++) {
+        if (i > 0) {
+            texto = texto + ', ';
+        }
+
+        texto = texto + assentosSelecionados[i].dataset.id;
+    }
+
+    var p = document.createElement('p');
+    p.textContent = texto;
+    listaAssentosDiv.appendChild(p);
 }
 
 for (var i = 0; i < assentos.length; i++) {

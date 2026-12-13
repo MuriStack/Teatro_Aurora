@@ -36,39 +36,39 @@ O projeto será desenvolvido sem frameworks ou bibliotecas externas.
   <tr>
     <td align="center">
       <a href="https://github.com/MuriStack">
-        <img src="https://github.com/MuriStack.png?size=100" width="100px" alt="Murilo Belizário"/>
+        <img src="https://github.com/MuriStack.png?size=400" width="120px" alt="Murilo Belizário"/>
         <br />
         <strong>Murilo Belizário</strong>
       </a>
       <br />
-      CSS e estilização
+      CSS
     </td>
     <td align="center">
       <a href="https://github.com/MiguelStack">
-        <img src="https://github.com/MiguelStack.png?size=100" width="100px" alt="Miguel Ávila"/>
+        <img src="https://github.com/MiguelStack.png?size=400" width="120px" alt="Miguel Ávila"/>
         <br />
         <strong>Miguel Ávila</strong>
       </a>
       <br />
-      HTML e estruturação
+      HTML
     </td>
     <td align="center">
       <a href="https://github.com/WilsonStack">
-        <img src="https://github.com/WilsonStack.png?size=100" width="100px" alt="Francisco Wilson"/>
+        <img src="https://github.com/WilsonStack.png?size=400" width="120px" alt="Francisco Wilson"/>
         <br />
         <strong>Francisco Wilson</strong>
       </a>
       <br />
-      Documentação, planejamento, organização e testes
+      Organização
     </td>
     <td align="center">
       <a href="https://github.com/CaioStack">
-        <img src="https://github.com/CaioStack.png?size=100" width="100px" alt="Caio Salgado"/>
+        <img src="https://github.com/CaioStack.png?size=400" width="120px" alt="Caio Salgado"/>
         <br />
         <strong>Caio Salgado</strong>
       </a>
       <br />
-      JavaScript e funcionalidades
+      JavaScript
     </td>
   </tr>
 </table>

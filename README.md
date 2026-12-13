@@ -1,4 +1,3 @@
-
 # 🎭 Teatro Aurora
 
 **Uma experiência clássica de teatro, com uma nova forma de escolher seus lugares.**
@@ -33,12 +32,46 @@ O projeto será desenvolvido sem frameworks ou bibliotecas externas.
 
 ## 👥 Equipe de desenvolvimento
 
-| Integrante | Responsabilidade |
-|---|---|
-| [Murilo Belizário](https://github.com/MuriStack) | CSS e estilização |
-| [Miguel Ávila](https://github.com/MiguelStack) | HTML e estruturação |
-| [Francisco Wilson](https://github.com/WilsonStack) | Documentação, planejamento, organização e testes |
-| [Caio Salgado](https://github.com/CaioStack) | JavaScript e funcionalidades |
+<table>
+  <tr>
+    <td align="center">
+      <a href="https://github.com/MuriStack">
+        <img src="https://github.com/MuriStack.png?size=100" width="100px" alt="Murilo Belizário"/>
+        <br />
+        <strong>Murilo Belizário</strong>
+      </a>
+      <br />
+      CSS e estilização
+    </td>
+    <td align="center">
+      <a href="https://github.com/MiguelStack">
+        <img src="https://github.com/MiguelStack.png?size=100" width="100px" alt="Miguel Ávila"/>
+        <br />
+        <strong>Miguel Ávila</strong>
+      </a>
+      <br />
+      HTML e estruturação
+    </td>
+    <td align="center">
+      <a href="https://github.com/WilsonStack">
+        <img src="https://github.com/WilsonStack.png?size=100" width="100px" alt="Francisco Wilson"/>
+        <br />
+        <strong>Francisco Wilson</strong>
+      </a>
+      <br />
+      Documentação, planejamento, organização e testes
+    </td>
+    <td align="center">
+      <a href="https://github.com/CaioStack">
+        <img src="https://github.com/CaioStack.png?size=100" width="100px" alt="Caio Salgado"/>
+        <br />
+        <strong>Caio Salgado</strong>
+      </a>
+      <br />
+      JavaScript e funcionalidades
+    </td>
+  </tr>
+</table>
 
 ## 📌 Status do projeto
 

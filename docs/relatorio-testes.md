@@ -8,8 +8,8 @@
 | **Documento** | Relatório de validação, testes e correções |
 | **Criação** | 07/12/2026 |
 | **Última atualização** | 13/12/2026 |
-| **Versão do documento** | 1.6 |
-| **Versão testada** | Commit `ff9ffe1` (HTML, CSS e JavaScript) |
+| **Versão do documento** | 1.7 |
+| **Versão testada** | Commit `a833f75` (HTML, CSS e JavaScript) |
 | **Referências** | [DRI](DRI.md) · [Planejamento JavaScript](planejamento-js.md) · [Wireframe v0](wireframe.png) |
 
 ## 2. Objetivo
@@ -24,6 +24,8 @@ Na versão 1.5, após os commits `f53a971` (cor do assento selecionado) e `38526
 
 Na versão 1.6, após os commits `07bef0c` (assentos inicialmente ocupados) e `fded7b9` (estilo dos assentos ocupados), todos os testes foram repetidos em 13/12/2026.
 
+Na versão 1.7, após os commits `a83a186` (nova correção do mapa em telas menores), `6764d6d` (link do GitHub Pages no README) e `db2cfec` a `a833f75` (resumo financeiro da reserva), todos os testes foram repetidos no mesmo dia, e foi criado o teste T18, para o valor total da reserva.
+
 ## 3. Como os testes foram realizados
 
 - A página foi aberta no navegador a partir da versão publicada no GitHub Pages (https://muristack.github.io/Teatro_Aurora/).
@@ -32,6 +34,7 @@ Na versão 1.6, após os commits `07bef0c` (assentos inicialmente ocupados) e `f
 - O console do navegador foi verificado para identificar erros de carregamento.
 - Nos testes de JavaScript, depois de cada clique, foram conferidos a cor do assento, o contador, o resumo e quais assentos tinham a classe `selecionado` (pelo console, com `document.querySelectorAll('.selecionado')`). A página foi recarregada entre um teste e outro.
 - A partir de 13/12/2026, o assento A3 passou a ser ocupado (commit `07bef0c`). Por isso, nos testes T06, T07, T09, T12, T13 e T14, o A3 foi substituído pelo A5, que continua disponível. No T08, foi usado o próprio A3.
+- A partir do commit `db2cfec`, o painel passou a se chamar "Resumo da reserva" e mostra, em campos separados, os assentos selecionados, a quantidade, o valor unitário e o valor total. Os testes passaram a conferir esses campos.
 
 **Situações utilizadas:**
 
@@ -60,8 +63,9 @@ Na versão 1.6, após os commits `07bef0c` (assentos inicialmente ocupados) e `f
 | **T15** | Geral | 08/12/2026 | Abrir a página com o console do navegador aberto (F12). | Página carrega sem erros no console. | Erro no console: o arquivo `script.js`, referenciado no `index.html`, não foi encontrado (`net::ERR_FILE_NOT_FOUND` ao abrir o arquivo localmente; 404 em servidor). | Reprovado | Francisco Wilson |
 | **T16** | RF04 | 07/12/2026 | **Limite:** abrir a página em uma janela mais estreita (cerca de 1200 px de largura, por exemplo com o DevTools aberto ao lado). | Todos os setores continuam visíveis, sem rolagem horizontal. | Os camarotes direitos ficam cortados e aparece uma barra de rolagem horizontal. | Reprovado | Francisco Wilson |
 | **T17** | RF02, RF03 | 08/12/2026 | Abrir a página e verificar a legenda dos estados dos assentos (DRI, seção 5.3). | Legenda com os estados Disponível, Selecionado e Ocupado. | A legenda aparece no painel "Resumo da seleção" com os três estados. | Aprovado | Francisco Wilson |
+| **T18** | Resumo financeiro | 13/12/2026 | Selecionar A5; depois B5 e C7; depois desmarcar B5. Conferir a quantidade e o valor total a cada passo. | Valor total igual à quantidade multiplicada pelo valor unitário (R$ 15,00). | 1 assento: R$ 15,00. 3 assentos: R$ 45,00. Após desmarcar o B5, 2 assentos: R$ 30,00. Sem seleção: R$ 0,00. | Aprovado | Francisco Wilson |
 
-Os testes T06 a T14 foram executados em 09/12/2026, após o commit `60a4fd4`. Os resultados de T15 e T16 após as correções, a reexecução de T06 a T14 em 12/12/2026 e a repetição de todos os testes em 13/12/2026 estão na seção 6.
+Os testes T06 a T14 foram executados em 09/12/2026, após o commit `60a4fd4`. Os resultados de T15 e T16 após as correções, a reexecução de T06 a T14 em 12/12/2026 e a repetição de todos os testes em 13/12/2026 estão na seção 6. O T18 foi criado na versão 1.7, porque o resumo financeiro não estava previsto na DRI.
 
 ## 5. Problemas e correções
 
@@ -76,7 +80,9 @@ Os testes T06 a T14 foram executados em 09/12/2026, após o commit `60a4fd4`. Os
 | **T08** | Não é possível testar o bloqueio de assentos ocupados. | Nenhum assento foi definido como ocupado, e o `script.js` não verifica a classe `ocupado` nem exibe mensagens em `#mensagens`. | Definidos 10 assentos inicialmente ocupados (CE2-2, A3, A4, B8, C6, D7, E10, MA5, MB9 e CD3-1) e criada a regra `.ocupado` no `style.css`, com a cor da legenda. Pendente: o `script.js` só adiciona o evento de clique aos assentos `.disponivel`; falta verificar a classe `ocupado` no clique e exibir a mensagem em `#mensagens` (RF03). | `07bef0c`, `fded7b9`; JavaScript pendente |
 | **T11** | Ao clicar em "Limpar seleção" sem assentos selecionados, nenhuma mensagem aparece em resposta. | O clique em "Limpar seleção" não verifica se há assentos selecionados e não usa a área `#mensagens`; a função `mostrarMensagem()` prevista no planejamento JavaScript não foi criada. | Pendente: verificar se a lista está vazia antes de limpar e, nesse caso, exibir "Nenhum assento selecionado." em `#mensagens` (RF06). | Pendente |
 | **T12** | O resumo não mostra o setor dos assentos. | A função `atualizarResumo()` mostra apenas o identificador (`data-id`). | Pendente: mostrar o setor junto com o identificador (por exemplo, "Plateia – A3" e "Camarote – CE1-2"), como previsto no planejamento JavaScript (RF07). | Pendente |
-| **T16** (3ª reexecução) | Em uma janela de 982 px, o mapa volta a ficar mais largo que a página: os camarotes direitos ficam cortados e aparece a rolagem horizontal. | O commit `fded7b9`, que adicionou o estilo dos assentos ocupados, também removeu o bloco `@media (max-width: 1100px)` do `style.css`, criado no commit `1f00962` para corrigir o T16. | Pendente: restaurar o bloco `@media (max-width: 1100px)`. | Pendente |
+| **T16** (3ª reexecução) | Em uma janela de 982 px, o mapa volta a ficar mais largo que a página: os camarotes direitos ficam cortados e aparece a rolagem horizontal. | O commit `fded7b9`, que adicionou o estilo dos assentos ocupados, também removeu o bloco `@media (max-width: 1100px)` do `style.css`, criado no commit `1f00962` para corrigir o T16. | Criado um novo bloco `@media (max-width: 1100px)`, que reduz os camarotes para 160 px, a área central para 580 px e os assentos para 30 px. | `a83a186` |
+| **T11** (nova situação) | O botão "Limpar seleção" passou a ficar desativado quando não há assentos selecionados, então não é possível clicar nele e nenhuma mensagem aparece. | O `index.html` cria o botão com `disabled`, e o `script.js` o mantém desativado enquanto a quantidade é 0. A DRI e o planejamento JavaScript preveem uma mensagem nesse caso. | Pendente: exibir a mensagem em `#mensagens` ou atualizar a DRI e o planejamento para o botão desativado (decisão da equipe; issue #3). | Pendente |
+| **T17** | A legenda dos estados (Disponível, Selecionado e Ocupado) não aparece mais na página. | O commit `db2cfec`, que criou o resumo financeiro, removeu do `index.html` o bloco da legenda e o bloco "Como selecionar". | Pendente: colocar a legenda de volta no painel lateral (DRI, seção 5.3). | Pendente |
 
 ## 6. Reexecução dos testes
 
@@ -109,6 +115,13 @@ Os testes T06 a T14 foram executados em 09/12/2026, após o commit `60a4fd4`. Os
 | **T13** e **T14** | 13/12/2026 | Com o A5 no lugar do A3: após 10 cliques, o contador mostra 0 e o A5 termina com a cor de disponível. Na sequência com A5, B5 e C7, ao desmarcar o B5 somente ele volta à cor de disponível; ao final, o contador mostra 1 e o resumo mostra somente "Assento selecionado: D1". | Aprovado |
 | **T16** | 13/12/2026 | Após o commit `fded7b9`: em uma janela de 982 px (página com 967 px), o mapa ocupa 1080 px. Os camarotes direitos ficam cortados e aparece a rolagem horizontal. Em 1366 px, a página continua sem rolagem horizontal. | Reprovado |
 | T01 a T05, T15 e T17 | 13/12/2026 | Repetidos após o commit `ff9ffe1`: 108 assentos com identificação única, setores e quantidades corretos, contador em 0 e legenda com os três estados. O console não mostra erros e `style.css?v=4` e `script.js?v=4` são carregados com sucesso (status 200). | Aprovado |
+| **T16** | 13/12/2026 | Após o commit `a83a186`: em uma janela de 982 px, a página tem 967 px de largura, sem rolagem horizontal; os camarotes esquerdos começam a 22 px da borda e os direitos terminam a 946 px. Em 1366 px, também não há rolagem horizontal. | Aprovado |
+| **T17** | 13/12/2026 | Após o commit `db2cfec`: a legenda não aparece mais na página. O painel "Resumo da reserva" mostra apenas os assentos selecionados, a quantidade, o valor unitário, o valor total e o botão "Limpar seleção". | Reprovado |
+| **T08** | 13/12/2026 | Ao clicar no A3 (ocupado), ele continua ocupado e não entra na seleção, mas nenhuma mensagem aparece em `#mensagens`. | Reprovado |
+| **T11** | 13/12/2026 | Sem assentos selecionados, o botão "Limpar seleção" fica desativado: não é possível clicar e nenhuma mensagem aparece. | Reprovado |
+| **T12** | 13/12/2026 | Com A5 e CE1-2: o campo "Assentos selecionados" mostra "A5, CE1-2", ainda sem o setor. | Reprovado |
+| T06, T07, T09, T10, T13 e T14 | 13/12/2026 | Após os commits do resumo financeiro: a seleção e a desmarcação mudam a cor do assento; o campo "Assentos selecionados" mostra os assentos separados por vírgula (ou "Nenhum"); a quantidade e o valor total acompanham cada alteração; "Limpar seleção" devolve todos os assentos à cor de disponível. Na sequência do T14, o resultado final é "D1", quantidade 1 e R$ 15,00. | Aprovado |
+| T01 a T05 e T15 | 13/12/2026 | 108 assentos com identificação única, setores e quantidades corretos e quantidade inicial 0. O console não mostra erros; `style.css?v=5` e `script.js?v=4` são carregados com sucesso (status 200). Observação: o `script.js` foi alterado, mas o `index.html` continua usando `?v=4`, o que pode fazer o navegador usar uma versão antiga guardada. | Aprovado |
 
 ## 7. Conclusão da equipe
 
@@ -124,10 +137,14 @@ Nos testes de JavaScript da versão 1.4, foram identificados quatro problemas: o
 
 Na versão 1.6, o T16 voltou a ser reprovado: o commit `fded7b9` removeu o bloco `@media (max-width: 1100px)`, que corrigia o corte do mapa em janelas menores. Isso mostrou a importância de repetir todos os testes depois de cada alteração, e não apenas o teste relacionado a ela.
 
+Na versão 1.7, o T16 voltou a ser aprovado (commit `a83a186`). Por outro lado, o resumo financeiro removeu a legenda (T17 reprovado) e passou a desativar o botão "Limpar seleção" sem seleção (T11). O resumo financeiro não estava previsto na DRI nem no planejamento JavaScript; por isso foi criado o T18, e esses documentos precisam ser atualizados. As pendências do JavaScript foram registradas na issue #3 do repositório.
+
 **Funcionalidades com limitações ou não implementadas:**
 - Seleção e desmarcação de assentos (RF02): funciona; o assento clicado muda de cor e volta ao estado disponível (T06, T07, T13 e T14).
 - Bloqueio de assentos ocupados (RF03): os assentos ocupados não podem ser selecionados, mas nenhuma mensagem avisa o usuário (T08).
-- Visualização dos setores (RF04): em janelas de cerca de 980 px, os camarotes direitos voltaram a ficar cortados (T16).
+- Visualização dos setores (RF04): funciona também em janelas de cerca de 980 px (T16).
+- Legenda dos estados (RF02 e RF03): removida da página (T17).
+- Resumo financeiro (fora da DRI): o valor total é calculado corretamente (T18).
 - Atualização do contador (RF05): funciona (T09, T13 e T14).
 - Limpeza da seleção (RF06): limpa o contador e o resumo (T10), mas não exibe mensagem quando não há assentos selecionados (T11).
 - Resumo com os assentos escolhidos (RF07): mostra os assentos, mas sem o setor (T12).
@@ -146,3 +163,4 @@ A ser preenchido ao final do desenvolvimento.
 | 09/12/2026 | 1.4 | Execução dos testes T06 a T14 no commit `60a4fd4`, reexecução do T15 (aprovado), repetição de T01 a T05, T16 e T17 e registro de quatro problemas pendentes (T06/T07, T08, T11 e T12). O esperado do T09 passou a não depender do texto do contador, alterado no commit `038978e`. | Validar a primeira versão do JavaScript. |
 | 12/12/2026 | 1.5 | Reexecução dos testes T06 a T14 após os commits `f53a971` e `38526b2`: T06 e T07 aprovados; T08, T11 e T12 continuam reprovados. Repetição de T01 a T05, T15, T16 e T17. | Verificar a correção da seleção de assentos. |
 | 13/12/2026 | 1.6 | Repetição de todos os testes após os commits `07bef0c`, `fded7b9` e `ff9ffe1`. T08 continua reprovado (há assentos ocupados, mas sem mensagem); T16 voltou a ser reprovado. O A3, agora ocupado, foi substituído pelo A5 nos testes de seleção. | Verificar os assentos ocupados e se as alterações não prejudicaram outras partes. |
+| 13/12/2026 | 1.7 | Repetição de todos os testes no commit `a833f75`. T16 aprovado novamente; T17 reprovado (legenda removida); nova situação do T11 (botão desativado); criação do T18 (valor total), aprovado. | Verificar a correção do T16 e o novo resumo financeiro. |

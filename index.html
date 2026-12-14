@@ -5,7 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Teatro Aurora</title>
         <link rel="icon" href="data:,">
-        <link rel="stylesheet" href="style.css?v=4">
+        <link rel="stylesheet" href="style.css?v=5">
         <script src="script.js?v=4" defer></script>
     </head>
     <body>
@@ -221,32 +221,25 @@
                 </section>
 
                 <aside class="resumo-selecao">
-                    <h3>Resumo da seleção</h3>
+                    <h3>Resumo da reserva</h3>
 
-                    <p>Confira os assentos escolhidos para sua apresentação.</p>
+                    <div class="dados-reserva">
+                        <p class="rotulo-reserva">Assentos selecionados</p>
+                        <p id="assentos-selecionados">Nenhum</p>
 
-                    <div class="informacoes-selecao">
-                        <h4>Como selecionar</h4>
-                        <p>Clique em um assento disponível para selecioná-lo.</p>
-                        <p>Clique novamente para removê-lo da seleção.</p>
+                        <p class="rotulo-reserva">Quantidade</p>
+                        <p id="quantidade-assentos">0</p>
+
+                        <p class="rotulo-reserva">Valor unitário</p>
+                        <p>R$ 15,00</p>
+
+                        <p class="rotulo-reserva">Valor total</p>
+                        <p id="valor-total">R$ 0,00</p>
                     </div>
 
-                    <div class="legenda-assentos">
-                        <h4>Legenda</h4>
-                        <p><span class="legenda-disponivel"></span> Disponível</p>
-                        <p><span class="legenda-selecionado"></span> Selecionado</p>
-                        <p><span class="legenda-ocupado"></span> Ocupado</p>
-                    </div>
-
-                    <div class="detalhes-selecao">
-                        <h4>Seus assentos</h4>
-                        <p>Quantidade selecionada: <span id="quantidade-assentos">0</span></p>
-                        <div id="lista-assentos"></div>
-                    </div>
+                    <button type="button" id="limpar-selecao" disabled>Limpar seleção</button>
 
                     <div id="mensagens"></div>
-
-                    <button type="button" id="limpar-selecao">Limpar seleção</button>
                 </aside>
 
             </div>

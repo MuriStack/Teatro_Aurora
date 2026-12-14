@@ -69,7 +69,7 @@ main h2 {
 
 .area-teatro {
     text-align: center;
-    width: 820px;
+    width: 900px;
 }
 
 .palco {
@@ -84,7 +84,7 @@ main h2 {
 }
 
 .palco h3 {
-    font-size: 19px;
+    font-size: 21px;
     letter-spacing: 5px;
     font-weight: bold;
 }
@@ -100,8 +100,8 @@ main h2 {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    width: 480px;
-    min-width: 480px;
+    width: 530px;
+    min-width: 530px;
     text-align: center;
 }
 
@@ -112,21 +112,21 @@ main h2 {
 .setor-plateia h3,
 .setor-mezanino h3 {
     display: block;
-    height: 27px;
-    margin-bottom: 12px;
+    height: 30px;
+    margin-bottom: 14px;
     color: #d4af65;
-    font-size: 20px;
-    line-height: 27px;
+    font-size: 22px;
+    line-height: 30px;
     text-align: center;
 }
 
 .setor-camarotes h3 {
     display: block;
-    height: 50px;
-    margin-bottom: 10px;
+    height: 54px;
+    margin-bottom: 12px;
     color: #d4af65;
-    font-size: 17px;
-    line-height: 25px;
+    font-size: 19px;
+    line-height: 27px;
     text-align: center;
 }
 
@@ -134,27 +134,27 @@ main h2 {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 7px;
-    margin-bottom: 10px;
+    gap: 8px;
+    margin-bottom: 12px;
 }
 
 .grupo-assentos {
     display: inline-flex;
-    gap: 4px;
+    gap: 5px;
 }
 
 .identificacao-fileira {
     display: inline-block;
-    width: 20px;
+    width: 22px;
     margin-right: 4px;
     color: #d4af65;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: bold;
 }
 
 .assento {
-    width: 32px;
-    height: 32px;
+    width: 35px;
+    height: 35px;
     margin: 0;
     border: 1px solid #a77b3b;
     border-radius: 5px;
@@ -176,13 +176,13 @@ main h2 {
 .camarotes-esquerda,
 .camarotes-direita {
     display: block;
-    width: 155px;
-    min-width: 155px;
+    width: 170px;
+    min-width: 170px;
 }
 
 .camarote {
-    margin-bottom: 10px;
-    padding: 8px 5px;
+    margin-bottom: 12px;
+    padding: 10px 6px;
     border: 1px solid #a77b3b;
     background-color: #241613;
     border-radius: 8px;
@@ -190,8 +190,8 @@ main h2 {
 
 .camarote h5 {
     color: #e0c9a0;
-    margin-bottom: 5px;
-    font-size: 12px;
+    margin-bottom: 6px;
+    font-size: 13px;
 }
 
 .camarote button {
@@ -217,9 +217,9 @@ main h2 {
 }
 
 .resumo-selecao {
-    width: 250px;
-    min-width: 250px;
-    padding: 18px;
+    width: 270px;
+    min-width: 270px;
+    padding: 20px;
     background-color: #241613;
     border: 2px solid #a77b3b;
     border-radius: 9px;
@@ -228,7 +228,7 @@ main h2 {
 
 .resumo-selecao h3 {
     color: #d4af65;
-    font-size: 20px;
+    font-size: 22px;
     margin-bottom: 18px;
     text-align: center;
 }
@@ -242,9 +242,9 @@ main h2 {
     justify-content: space-between;
     align-items: flex-start;
     gap: 8px;
-    margin-bottom: 12px;
+    margin-bottom: 13px;
     color: #e0c9a0;
-    font-size: 14px;
+    font-size: 15px;
 }
 
 .linha-reserva strong {
@@ -313,17 +313,17 @@ main h2 {
 .legenda-assentos h4 {
     margin-bottom: 10px;
     color: #d4af65;
-    font-size: 16px;
+    font-size: 18px;
     text-align: center;
 }
 
 .resumo-selecao .legenda-assentos p {
     display: flex;
     align-items: center;
-    gap: 8px;
-    margin: 0 0 8px;
+    gap: 9px;
+    margin: 0 0 9px;
     color: #e0c9a0;
-    font-size: 13px;
+    font-size: 14px;
     text-align: left;
 }
 
@@ -331,9 +331,9 @@ main h2 {
 .legenda-selecionado,
 .legenda-ocupado {
     display: inline-block;
-    width: 15px;
-    height: 15px;
-    min-width: 15px;
+    width: 17px;
+    height: 17px;
+    min-width: 17px;
     border: 1px solid #a77b3b;
     border-radius: 3px;
 }

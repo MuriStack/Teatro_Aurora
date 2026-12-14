@@ -8,6 +8,9 @@ var mensagensDiv = document.getElementById('mensagens');
 
 var valorUnitario = 15;
 var assentosSelecionados = [];
+var plateia = '';
+var mezanino = '';
+var camarote = '';
 
 function mostrarMensagem(mensagem) {
     mensagensDiv.textContent = mensagem;
@@ -28,9 +31,9 @@ function atualizarResumo() {
     quantidadeAssentosP.textContent = quantidade;
     valorTotalP.textContent = 'R$ ' + total.toFixed(2).replace('.', ',');
 
-    var plateia = '';
-    var mezanino = '';
-    var camarote = '';
+    plateia = '';
+    mezanino = '';
+    camarote = '';
 
     for (var i = 0; i < quantidade; i++) {
         var id = assentosSelecionados[i].dataset.id;
@@ -95,7 +98,21 @@ confirmarReservaBtn.addEventListener('click', function() {
         return;
     }
 
-    mostrarMensagem('Reserva confirmada: ' + assentosSelecionadosP.textContent + '. Total: ' + valorTotalP.textContent + '.');
+    var mensagem = 'RESERVA CONFIRMADA!';
+
+    if (plateia != '') {
+        mensagem = mensagem + '<br>Assentos da plateia: ' + plateia;
+    }
+
+    if (mezanino != '') {
+        mensagem = mensagem + '<br>Assentos do mezanino: ' + mezanino;
+    }
+
+    if (camarote != '') {
+        mensagem = mensagem + '<br>Assentos dos camarotes: ' + camarote;
+    }
+
+    mensagensDiv.innerHTML = mensagem;
 
     for (var i = 0; i < assentosSelecionados.length; i++) {
         assentosSelecionados[i].classList.remove('selecionado', 'disponivel');

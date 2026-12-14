@@ -346,19 +346,23 @@ main h2 {
     height: 18px;
     min-width: 18px;
     border: 1px solid #a77b3b;
-    border-radius: 3px;
+    border-bottom-width: 4px;
+    border-radius: 5px 5px 2px 2px;
 }
 
 .legenda-disponivel {
-    background-color: #31543a;
+    background-color: #008000;
+    border-bottom-color: #004d00;
 }
 
 .legenda-selecionado {
-    background-color: #a77b3b;
+    background-color: #d99400;
+    border-bottom-color: #805500;
 }
 
 .legenda-ocupado {
-    background-color: #55504b;
+    background-color: #a00000;
+    border-bottom-color: #580000;
 }
 
 footer {

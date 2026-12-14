@@ -1,26 +1,29 @@
 var assentos = document.querySelectorAll('.assento.disponivel');
-var listaAssentosDiv = document.getElementById('lista-assentos');
-var quantidadeAssentosSpan = document.getElementById('quantidade-assentos');
+var rotuloAssentos = document.querySelector('.rotulo-reserva');
+var assentosSelecionadosP = document.getElementById('assentos-selecionados');
+var quantidadeAssentosP = document.getElementById('quantidade-assentos');
+var valorTotalP = document.getElementById('valor-total');
 var limparSelecaoBtn = document.getElementById('limpar-selecao');
 
+var valorUnitario = 15;
 var assentosSelecionados = [];
 
 function atualizarResumo() {
-    quantidadeAssentosSpan.textContent = assentosSelecionados.length;
-    listaAssentosDiv.innerHTML = '';
+    var quantidade = assentosSelecionados.length;
+    var total = quantidade * valorUnitario;
 
-    if (assentosSelecionados.length == 0) {
-        listaAssentosDiv.innerHTML = '<p>Nenhum assento selecionado.</p>';
-        return;
+    quantidadeAssentosP.textContent = quantidade;
+    valorTotalP.textContent = 'R$ ' + total.toFixed(2).replace('.', ',');
+
+    if (quantidade == 1) {
+        rotuloAssentos.textContent = 'Assento selecionado';
+    } else {
+        rotuloAssentos.textContent = 'Assentos selecionados';
     }
 
-    var texto = 'Assentos selecionados: ';
+    var texto = '';
 
-    if (assentosSelecionados.length == 1) {
-        texto = 'Assento selecionado: ';
-    }
-
-    for (var i = 0; i < assentosSelecionados.length; i++) {
+    for (var i = 0; i < quantidade; i++) {
         if (i > 0) {
             texto = texto + ', ';
         }
@@ -28,14 +31,17 @@ function atualizarResumo() {
         texto = texto + assentosSelecionados[i].dataset.id;
     }
 
-    var p = document.createElement('p');
-    p.textContent = texto;
-    listaAssentosDiv.appendChild(p);
+    if (quantidade == 0) {
+        texto = 'Nenhum';
+    }
+
+    assentosSelecionadosP.textContent = texto;
+
+    limparSelecaoBtn.disabled = quantidade == 0;
 }
 
 for (var i = 0; i < assentos.length; i++) {
     assentos[i].addEventListener('click', function() {
-
         var indice = assentosSelecionados.indexOf(this);
 
         if (indice !== -1) {
@@ -51,13 +57,11 @@ for (var i = 0; i < assentos.length; i++) {
 }
 
 limparSelecaoBtn.addEventListener('click', function() {
-
     for (var i = 0; i < assentosSelecionados.length; i++) {
         assentosSelecionados[i].classList.remove('selecionado');
     }
 
     assentosSelecionados = [];
-
     atualizarResumo();
 });
 

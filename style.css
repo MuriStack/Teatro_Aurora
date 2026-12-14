@@ -281,6 +281,22 @@ main p {
     color: #d4af65;
 }
 
+#confirmar-reserva {
+    width: 100%;
+    margin-bottom: 10px;
+    padding: 10px 12px;
+    border: 1px solid #a77b3b;
+    border-radius: 6px;
+    background-color: #a77b3b;
+    color: #17100e;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#confirmar-reserva:hover {
+    background-color: #d4af65;
+}
+
 #limpar-selecao {
     padding: 8px 12px;
     border: 1px solid #a77b3b;

@@ -42,7 +42,7 @@ main h2 {
     margin-bottom: 8px;
 }
 
-main > p {
+.texto-introducao {
     color: #e0c9a0;
     margin-bottom: 20px;
 }
@@ -118,7 +118,6 @@ main > p {
 
 .fileira {
     margin-bottom: 7px;
-    white-space: nowrap;
 }
 
 .identificacao-fileira {
@@ -232,7 +231,6 @@ main > p {
 
 .linha-reserva span {
     text-align: right;
-    overflow-wrap: anywhere;
 }
 
 #valor-total {

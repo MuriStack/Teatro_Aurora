@@ -1,5 +1,4 @@
 var assentos = document.querySelectorAll('.assento');
-var rotuloAssentos = document.querySelector('.rotulo-reserva');
 var assentosSelecionadosP = document.getElementById('assentos-selecionados');
 var quantidadeAssentosP = document.getElementById('quantidade-assentos');
 var valorTotalP = document.getElementById('valor-total');
@@ -28,12 +27,6 @@ function atualizarResumo() {
 
     quantidadeAssentosP.textContent = quantidade;
     valorTotalP.textContent = 'R$ ' + total.toFixed(2).replace('.', ',');
-
-    if (quantidade == 1) {
-        rotuloAssentos.textContent = 'Assento selecionado';
-    } else {
-        rotuloAssentos.textContent = 'Assentos selecionados';
-    }
 
     var plateia = '';
     var mezanino = '';

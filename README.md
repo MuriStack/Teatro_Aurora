@@ -77,14 +77,6 @@ O projeto foi desenvolvido sem frameworks ou bibliotecas externas.
   </tr>
 </table>
 
-## 📄 Documentação
-
-- [DRI](docs/DRI.md)
-- [Planejamento do JavaScript](docs/planejamento-js.md)
-- [Relatório de testes](docs/relatorio-testes.md)
-- [Wireframe v0](docs/wireframe.png)
-- [Wireframe v1](docs/wireframe-v1.png)
-
 ## 📌 Status do projeto
 
 ✅ Concluído.

@@ -98,19 +98,21 @@ confirmarReservaBtn.addEventListener('click', function() {
         return;
     }
 
-    var mensagem = 'RESERVA CONFIRMADA!';
+    var mensagem = '<strong>RESERVA CONFIRMADA!</strong>';
 
     if (plateia != '') {
-        mensagem = mensagem + '<br>Assentos da plateia: ' + plateia;
+        mensagem = mensagem + '<br><strong>Assentos da plateia:</strong> ' + plateia;
     }
 
     if (mezanino != '') {
-        mensagem = mensagem + '<br>Assentos do mezanino: ' + mezanino;
+        mensagem = mensagem + '<br><strong>Assentos do mezanino:</strong> ' + mezanino;
     }
 
     if (camarote != '') {
-        mensagem = mensagem + '<br>Assentos dos camarotes: ' + camarote;
+        mensagem = mensagem + '<br><strong>Assentos dos camarotes:</strong> ' + camarote;
     }
+
+    mensagem = mensagem + '<br><strong>Total:</strong> ' + valorTotalP.textContent;
 
     mensagensDiv.innerHTML = mensagem;
 

@@ -260,15 +260,18 @@ main p {
 }
 
 .legenda-disponivel {
-    background-color: #31543a;
+    background-color: #17100e;
+    border: 2px solid #238b50;
 }
 
 .legenda-selecionado {
-    background-color: #a77b3b;
+    background-color: #238b50;
+    border-color: #238b50;
 }
 
 .legenda-ocupado {
-    background-color: #55504b;
+    background-color: #667386;
+    border-color: #3f4b5c;
 }
 
 #lista-assentos {

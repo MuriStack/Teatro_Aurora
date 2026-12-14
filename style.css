@@ -215,6 +215,21 @@ main p {
     margin-bottom: 10px;
 }
 
+.dados-reserva .item-reserva {
+    padding: 4px 0;
+}
+
+.dados-reserva .item-reserva p:last-child {
+    margin-bottom: 0;
+}
+
+.dados-reserva hr {
+    width: 100%;
+    margin: 16px 0;
+    border: 0;
+    border-top: 1px solid #a77b3b;
+}
+
 .informacoes-selecao,
 .legenda-assentos,
 .detalhes-selecao {

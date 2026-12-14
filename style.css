@@ -275,6 +275,7 @@ main h2 {
     border-radius: 5px;
     font-size: 12px;
     cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 #confirmar-reserva {
@@ -290,6 +291,11 @@ main h2 {
 #limpar-selecao {
     background-color: #4a1e1e;
     color: #f5e6c8;
+}
+
+#limpar-selecao:hover:not(:disabled) {
+    background-color: #d4af65;
+    color: #17100e;
 }
 
 #limpar-selecao:disabled {

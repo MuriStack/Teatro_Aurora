@@ -121,7 +121,7 @@ O processo de seleção deverá seguir as seguintes regras:
 6. O botão de limpeza deverá remover todos os assentos selecionados de uma só vez.
 7. Ao clicar em um assento ocupado, deverá aparecer a mensagem "O assento X está ocupado.".
 8. Ao clicar no botão de limpeza sem assentos selecionados, deverá aparecer a mensagem "Nenhum assento selecionado.".
-9. Ao clicar em "Confirmar reserva" com assentos selecionados, deverá aparecer a mensagem "RESERVA CONFIRMADA!", seguida dos assentos confirmados de cada setor em linhas separadas (por exemplo, "Assentos da plateia: A5, B5"), os assentos confirmados passarão para o estado ocupado e a seleção será limpa.
+9. Ao clicar em "Confirmar reserva" com assentos selecionados, deverá aparecer a mensagem "RESERVA CONFIRMADA!", seguida dos assentos confirmados de cada setor em linhas separadas (por exemplo, "Assentos da plateia: A5, B5") e do valor total, os assentos confirmados passarão para o estado ocupado e a seleção será limpa.
 10. Ao clicar em "Confirmar reserva" sem assentos selecionados, deverá aparecer a mensagem "Nenhum assento selecionado.".
 
 ### 5.5 Resumo da reserva
@@ -217,7 +217,7 @@ A aplicação deverá ser considerada funcional quando atender aos seguintes cri
 
 A validação deverá ser realizada por meio de testes durante o desenvolvimento, com registro dos problemas encontrados e das correções realizadas.
 
-Os critérios foram verificados no [relatório de testes](relatorio-testes.md), em 14/12/2026; a confirmação da reserva foi verificada no T19. Após a mudança do layout, a página passou a ter rolagem horizontal em janelas de 982 px e 1280 px (T16), problema registrado no relatório para correção.
+Os critérios foram verificados no [relatório de testes](relatorio-testes.md), em 14/12/2026; a confirmação da reserva foi verificada no T19. Após a mudança do layout, a página passou a ter rolagem horizontal em janelas de 982 px e 1280 px (T16). O problema foi corrigido nos commits `96eb2b5` e `55a6fcd`, e o T16 voltou a ser aprovado.
 
 ## 8. Histórico de alterações
 

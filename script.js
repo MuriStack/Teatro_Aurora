@@ -1,12 +1,26 @@
-var assentos = document.querySelectorAll('.assento.disponivel');
+var assentos = document.querySelectorAll('.assento');
 var rotuloAssentos = document.querySelector('.rotulo-reserva');
 var assentosSelecionadosP = document.getElementById('assentos-selecionados');
 var quantidadeAssentosP = document.getElementById('quantidade-assentos');
 var valorTotalP = document.getElementById('valor-total');
 var limparSelecaoBtn = document.getElementById('limpar-selecao');
+var mensagensDiv = document.getElementById('mensagens');
 
 var valorUnitario = 15;
 var assentosSelecionados = [];
+
+function mostrarMensagem(mensagem) {
+    mensagensDiv.textContent = mensagem;
+}
+
+// Junta o novo assento à lista do setor, com vírgula se precisar
+function adicionarNaLista(lista, id) {
+    if (lista == '') {
+        return id;
+    }
+
+    return lista + ', ' + id;
+}
 
 function atualizarResumo() {
     var quantidade = assentosSelecionados.length;
@@ -21,14 +35,35 @@ function atualizarResumo() {
         rotuloAssentos.textContent = 'Assentos selecionados';
     }
 
-    var texto = '';
+    var plateia = '';
+    var mezanino = '';
+    var camarote = '';
 
     for (var i = 0; i < quantidade; i++) {
-        if (i > 0) {
-            texto = texto + ', ';
-        }
+        var id = assentosSelecionados[i].dataset.id;
+        var setor = assentosSelecionados[i].closest('section');
 
-        texto = texto + assentosSelecionados[i].dataset.id;
+        if (setor.classList.contains('setor-plateia')) {
+            plateia = adicionarNaLista(plateia, id);
+        } else if (setor.classList.contains('setor-mezanino')) {
+            mezanino = adicionarNaLista(mezanino, id);
+        } else {
+            camarote = adicionarNaLista(camarote, id);
+        }
+    }
+
+    var texto = '';
+
+    if (plateia != '') {
+        texto = adicionarNaLista(texto, 'Plateia: ' + plateia);
+    }
+
+    if (mezanino != '') {
+        texto = adicionarNaLista(texto, 'Mezanino: ' + mezanino);
+    }
+
+    if (camarote != '') {
+        texto = adicionarNaLista(texto, 'Camarote: ' + camarote);
     }
 
     if (quantidade == 0) {
@@ -36,12 +71,17 @@ function atualizarResumo() {
     }
 
     assentosSelecionadosP.textContent = texto;
-
-    limparSelecaoBtn.disabled = quantidade == 0;
 }
 
 for (var i = 0; i < assentos.length; i++) {
     assentos[i].addEventListener('click', function() {
+        if (this.classList.contains('ocupado')) {
+            mostrarMensagem('O assento ' + this.dataset.id + ' está ocupado.');
+            return;
+        }
+
+        mostrarMensagem('');
+
         var indice = assentosSelecionados.indexOf(this);
 
         if (indice !== -1) {
@@ -57,6 +97,13 @@ for (var i = 0; i < assentos.length; i++) {
 }
 
 limparSelecaoBtn.addEventListener('click', function() {
+    if (assentosSelecionados.length == 0) {
+        mostrarMensagem('Nenhum assento selecionado.');
+        return;
+    }
+
+    mostrarMensagem('');
+
     for (var i = 0; i < assentosSelecionados.length; i++) {
         assentosSelecionados[i].classList.remove('selecionado');
     }
@@ -65,4 +112,5 @@ limparSelecaoBtn.addEventListener('click', function() {
     atualizarResumo();
 });
 
+limparSelecaoBtn.disabled = false;
 atualizarResumo();

@@ -14,8 +14,8 @@
 | **Disciplina** | WEB-I |
 | **Professor** | Thomaz Maia de Almeida |
 | **Criação** | 02/12/2026 |
-| **Última atualização** | 04/12/2026 |
-| **Versão do documento** | 1.2 |
+| **Última atualização** | 14/12/2026 |
+| **Versão do documento** | 1.4 |
 
 ### 1.1 Equipe de desenvolvimento
 
@@ -32,7 +32,7 @@ O **Teatro Aurora** é uma aplicação web interativa que busca transportar a ex
 
 A interface representará visualmente um teatro, com diferentes setores e níveis de assentos, incluindo plateia, camarotes e mezanino. A identidade visual será inspirada na atmosfera dos grandes espetáculos, utilizando elementos como cortinas de veludo, detalhes dourados, lustres e estruturas arquitetônicas ornamentadas.
 
-Por meio da aplicação, o usuário poderá visualizar os setores, identificar individualmente os assentos e verificar quais estão disponíveis, ocupados ou selecionados. Também poderá selecionar e desmarcar lugares, acompanhar a quantidade de assentos escolhidos e consultar um resumo de sua seleção.
+Por meio da aplicação, o usuário poderá visualizar os setores, identificar individualmente os assentos e verificar quais estão disponíveis, ocupados ou selecionados. Também poderá selecionar e desmarcar lugares, acompanhar a quantidade de assentos escolhidos e consultar um resumo de sua seleção, com o valor total da reserva simulada, e confirmar essa reserva pelo botão "Confirmar reserva".
 
 O projeto possui finalidade acadêmica e demonstrativa. Portanto, o processo de reserva será simulado, sem processamento de pagamentos ou confirmação de reservas reais.
 
@@ -107,7 +107,7 @@ Cada assento deverá apresentar um estado que indique sua disponibilidade.
 | **Selecionado** | Assento escolhido durante a utilização da aplicação. | Deverá apresentar diferenciação visual e integrar o resumo da seleção. |
 | **Ocupado** | Assento indisponível para escolha. | Não poderá ser selecionado ou incluído na seleção do usuário. |
 
-A interface deverá apresentar uma legenda para facilitar a identificação dos diferentes estados.
+Os estados são diferenciados pela cor de cada assento. Uma legenda no resumo da reserva mostra as três cores, iguais às do mapa: verde para disponível, dourado para selecionado e vermelho para ocupado.
 
 ### 5.4 Funcionamento da seleção
 
@@ -119,19 +119,39 @@ O processo de seleção deverá seguir as seguintes regras:
 4. A quantidade de assentos selecionados deverá ser atualizada automaticamente.
 5. O resumo deverá acompanhar todas as alterações realizadas na seleção.
 6. O botão de limpeza deverá remover todos os assentos selecionados de uma só vez.
+7. Ao clicar em um assento ocupado, deverá aparecer a mensagem "O assento X está ocupado.".
+8. Ao clicar no botão de limpeza sem assentos selecionados, deverá aparecer a mensagem "Nenhum assento selecionado.".
+9. Ao clicar em "Confirmar reserva" com assentos selecionados, deverá aparecer a mensagem "RESERVA CONFIRMADA!", seguida dos assentos confirmados de cada setor em linhas separadas (por exemplo, "Assentos da plateia: A5, B5"), os assentos confirmados passarão para o estado ocupado e a seleção será limpa.
+10. Ao clicar em "Confirmar reserva" sem assentos selecionados, deverá aparecer a mensagem "Nenhum assento selecionado.".
 
-### 5.5 Limites do projeto
+### 5.5 Resumo da reserva
+
+O resumo da reserva complementa o RF05 e o RF07 e apresenta, em campos separados:
+
+| Campo | Conteúdo |
+|---|---|
+| **Assentos selecionados** | Os identificadores agrupados por setor, por exemplo: "Plateia: A5, B5, Mezanino: MA1". Sem seleção, mostra "Nenhum". |
+| **Quantidade** | O número de assentos selecionados. |
+| **Valor unitário** | R$ 15,00 por assento, igual para todos os setores. |
+| **Valor total** | A quantidade multiplicada pelo valor unitário, no formato R$ 0,00. |
+
+O valor é apenas simulado e não envolve pagamento.
+
+Abaixo do resumo ficam o botão "Confirmar reserva", que finaliza a reserva simulada (regras 9 e 10 da seção 5.4), e o botão "Limpar seleção". A reserva confirmada não é salva: ao recarregar a página, o mapa volta aos dez assentos ocupados iniciais.
+
+### 5.6 Limites do projeto
 
 **Funcionalidades incluídas:**
 
 - Representação visual do teatro e de seus setores.
 - Identificação individual dos 108 assentos.
-- Indicação dos estados disponíveis, selecionados e ocupados.
+- Indicação dos estados disponíveis, selecionados e ocupados, com legenda.
 - Seleção e desmarcação de assentos.
 - Atualização automática da quantidade de assentos selecionados.
 - Resumo dos assentos escolhidos.
+- Cálculo do valor total da reserva simulada.
 - Limpeza completa da seleção.
-- Simulação do processo de reserva.
+- Simulação do processo de reserva, com o botão "Confirmar reserva".
 
 **Funcionalidades não incluídas:**
 
@@ -142,7 +162,7 @@ O processo de seleção deverá seguir as seguintes regras:
 - Confirmação de reservas reais.
 - Integração com sistemas externos de venda de ingressos.
 
-### 5.6 Aspectos que poderão evoluir durante o desenvolvimento
+### 5.7 Aspectos que poderão evoluir durante o desenvolvimento
 
 Algumas características visuais e de apresentação poderão ser ajustadas conforme a implementação e os testes da aplicação.
 
@@ -150,7 +170,7 @@ Algumas características visuais e de apresentação poderão ser ajustadas conf
 |---|---|
 | **Distribuição visual dos setores** | Poderá receber ajustes para melhorar a representação do teatro e a organização da interface. |
 | **Identidade visual** | Poderá ser refinada durante a estilização, mantendo a inspiração nos teatros clássicos. |
-| **Assentos inicialmente ocupados** | A distribuição será definida pela equipe durante a implementação. |
+| **Assentos inicialmente ocupados** | Foram definidos dez assentos ocupados: CE2-2, A3, A4, B8, C6, D7, E10, MA5, MB9 e CD3-1. |
 | **Responsividade** | A interface poderá receber ajustes para melhorar a visualização em diferentes tamanhos de tela. |
 
 Esses ajustes não deverão alterar o escopo principal nem comprometer os requisitos funcionais estabelecidos.
@@ -159,7 +179,7 @@ Esses ajustes não deverão alterar o escopo principal nem comprometer os requis
 
 O projeto deverá manter seus arquivos organizados, separando a aplicação dos documentos de planejamento.
 
-Estrutura prevista:
+Estrutura do repositório:
 
 ```text
 Teatro_Aurora/
@@ -170,11 +190,10 @@ Teatro_Aurora/
 ├── README.md
 ├── LICENSE
 │
-├── img/
-│
 └── docs/
     ├── DRI.md
     ├── wireframe.png
+    ├── wireframe-v1.png
     ├── planejamento-js.md
     └── relatorio-testes.md
 ```
@@ -185,17 +204,20 @@ Os arquivos da aplicação serão responsáveis pela estrutura HTML, estilizaç�
 
 A aplicação deverá ser considerada funcional quando atender aos seguintes critérios:
 
-- [ ] Apresentar os três setores do teatro.
-- [ ] Exibir os 108 assentos com identificações individuais.
-- [ ] Diferenciar visualmente os estados dos assentos.
-- [ ] Permitir selecionar e desmarcar assentos disponíveis.
-- [ ] Impedir a seleção de assentos ocupados.
-- [ ] Atualizar corretamente o contador de assentos selecionados.
-- [ ] Apresentar o resumo atualizado da seleção.
-- [ ] Permitir limpar todos os assentos selecionados.
-- [ ] Manter a organização visual e estrutural da interface.
+- [x] Apresentar os três setores do teatro.
+- [x] Exibir os 108 assentos com identificações individuais.
+- [x] Diferenciar visualmente os estados dos assentos.
+- [x] Permitir selecionar e desmarcar assentos disponíveis.
+- [x] Impedir a seleção de assentos ocupados.
+- [x] Atualizar corretamente o contador de assentos selecionados.
+- [x] Apresentar o resumo atualizado da seleção.
+- [x] Permitir limpar todos os assentos selecionados.
+- [x] Manter a organização visual e estrutural da interface.
+- [x] Confirmar a reserva simulada dos assentos selecionados.
 
 A validação deverá ser realizada por meio de testes durante o desenvolvimento, com registro dos problemas encontrados e das correções realizadas.
+
+Os critérios foram verificados no [relatório de testes](relatorio-testes.md), em 14/12/2026; a confirmação da reserva foi verificada no T19. Após a mudança do layout, a página passou a ter rolagem horizontal em janelas de 982 px e 1280 px (T16), problema registrado no relatório para correção.
 
 ## 8. Histórico de alterações
 
@@ -206,3 +228,5 @@ O histórico registra a evolução da documentação e as principais decisões i
 | 02/12/2026 | 1.0 | Criação da DRI, apresentação da proposta e definição inicial dos requisitos funcionais, técnicos e do escopo. | Estabelecer a base de planejamento da aplicação. |
 | 04/12/2026 | 1.1 | Atualização da identificação do projeto, consolidação dos setores, definição inicial da quantidade e dos identificadores dos assentos e inclusão dos critérios gerais de validação. | Alinhar a DRI ao planejamento JavaScript e ao desenvolvimento inicial da aplicação. |
 | 04/12/2026 | 1.2 | Correção da quantidade total de assentos de 92 para 108, com detalhamento dos três assentos de cada camarote e seus identificadores individuais. | Adequar a documentação à disposição apresentada no wireframe. |
+| 14/12/2026 | 1.3 | Inclusão do resumo da reserva com valor unitário de R$ 15,00 e valor total (seção 5.5), das mensagens de assento ocupado e de seleção vazia, dos assentos inicialmente ocupados e da retirada da legenda; atualização da estrutura de arquivos e marcação dos critérios de validação. | Alinhar a DRI ao que foi implementado e testado na aplicação. |
+| 14/12/2026 | 1.4 | Volta da legenda dos estados, com as mesmas cores do mapa (seção 5.3), inclusão do botão "Confirmar reserva" (seções 2, 5.4, 5.5, 5.6 e 7), atualização das cores dos estados após o novo visual dos assentos (seção 5.3), do formato da mensagem de confirmação (seção 5.4) e inclusão do wireframe v1 (seção 6). | A legenda foi recolocada pela equipe, e o botão de confirmar foi definido pela equipe (issue #6). |

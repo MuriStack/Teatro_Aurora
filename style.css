@@ -8,6 +8,7 @@
 body {
     display: flex;
     flex-direction: column;
+    min-height: 100vh;
     background-color: #17100e;
     color: #f5e6c8;
 }
@@ -32,6 +33,7 @@ header p {
 }
 
 main {
+    flex: 1;
     padding: 20px 10px;
     text-align: center;
 }
@@ -50,11 +52,19 @@ main h2 {
 .layout-teatro {
     display: flex;
     flex-wrap: nowrap;
-    justify-content: flex-start;
+    justify-content: center;
     align-items: flex-start;
     gap: 20px;
     width: fit-content;
-    margin: 0 30px;
+    margin: 0 auto;
+}
+
+.area-teatro {
+    order: 1;
+}
+
+.resumo-selecao {
+    order: 2;
 }
 
 .area-teatro {
@@ -342,7 +352,7 @@ main h2 {
 
 footer {
     width: 100%;
-    margin-top: 35px;
+    margin-top: auto;
     padding: 16px;
     background-color: #241613;
     border-top: 2px solid #a77b3b;

@@ -5,7 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Teatro Aurora</title>
         <link rel="icon" href="data:,">
-        <link rel="stylesheet" href="style.css?v=8">
+        <link rel="stylesheet" href="style.css?v=9">
         <script src="script.js?v=7" defer></script>
     </head>
     <body>
@@ -20,6 +20,46 @@
             <p class="texto-introducao">Selecione seus lugares para a apresentação.</p>
 
             <div class="layout-teatro">
+
+                <aside class="resumo-selecao">
+                    <h3>Resumo da reserva</h3>
+
+                    <div class="dados-reserva">
+                        <p class="linha-reserva">
+                            <strong>Assentos:</strong>
+                            <span id="assentos-selecionados">Nenhum</span>
+                        </p>
+
+                        <p class="linha-reserva">
+                            <strong>Quantidade:</strong>
+                            <span id="quantidade-assentos">0</span>
+                        </p>
+
+                        <p class="linha-reserva">
+                            <strong>Valor unitário:</strong>
+                            <span>R$ 15,00</span>
+                        </p>
+
+                        <p class="linha-reserva">
+                            <strong>Total:</strong>
+                            <span id="valor-total">R$ 0,00</span>
+                        </p>
+                    </div>
+
+                    <div class="acoes-reserva">
+                        <button type="button" id="confirmar-reserva">Confirmar reserva</button>
+                        <button type="button" id="limpar-selecao" disabled>Limpar seleção</button>
+                    </div>
+
+                    <div id="mensagens"></div>
+
+                    <section class="legenda-assentos">
+                        <h4>Legenda</h4>
+                        <p><span class="legenda-disponivel"></span>Disponível</p>
+                        <p><span class="legenda-selecionado"></span>Selecionado</p>
+                        <p><span class="legenda-ocupado"></span>Ocupado</p>
+                    </section>
+                </aside>
 
                 <section class="area-teatro">
 
@@ -68,82 +108,102 @@
 
                                 <div class="fileira">
                                     <span class="identificacao-fileira">A</span>
-                                    <button type="button" class="assento disponivel" data-id="A1">1</button>
-                                    <button type="button" class="assento disponivel" data-id="A2">2</button>
-                                    <button type="button" class="assento ocupado" data-id="A3">3</button>
-                                    <button type="button" class="assento ocupado" data-id="A4">4</button>
-                                    <button type="button" class="assento disponivel" data-id="A5">5</button>
-                                    <button type="button" class="assento disponivel" data-id="A6">6</button>
-                                    <button type="button" class="assento disponivel" data-id="A7">7</button>
-                                    <button type="button" class="assento disponivel" data-id="A8">8</button>
-                                    <button type="button" class="assento disponivel" data-id="A9">9</button>
-                                    <button type="button" class="assento disponivel" data-id="A10">10</button>
-                                    <button type="button" class="assento disponivel" data-id="A11">11</button>
-                                    <button type="button" class="assento disponivel" data-id="A12">12</button>
+                                    <div class="grupo-assentos">
+                                        <button type="button" class="assento disponivel" data-id="A1">1</button>
+                                        <button type="button" class="assento disponivel" data-id="A2">2</button>
+                                        <button type="button" class="assento ocupado" data-id="A3">3</button>
+                                        <button type="button" class="assento ocupado" data-id="A4">4</button>
+                                        <button type="button" class="assento disponivel" data-id="A5">5</button>
+                                        <button type="button" class="assento disponivel" data-id="A6">6</button>
+                                    </div>
+                                    <div class="grupo-assentos">
+                                        <button type="button" class="assento disponivel" data-id="A7">7</button>
+                                        <button type="button" class="assento disponivel" data-id="A8">8</button>
+                                        <button type="button" class="assento disponivel" data-id="A9">9</button>
+                                        <button type="button" class="assento disponivel" data-id="A10">10</button>
+                                        <button type="button" class="assento disponivel" data-id="A11">11</button>
+                                        <button type="button" class="assento disponivel" data-id="A12">12</button>
+                                    </div>
                                 </div>
 
                                 <div class="fileira">
                                     <span class="identificacao-fileira">B</span>
-                                    <button type="button" class="assento disponivel" data-id="B1">1</button>
-                                    <button type="button" class="assento disponivel" data-id="B2">2</button>
-                                    <button type="button" class="assento disponivel" data-id="B3">3</button>
-                                    <button type="button" class="assento disponivel" data-id="B4">4</button>
-                                    <button type="button" class="assento disponivel" data-id="B5">5</button>
-                                    <button type="button" class="assento disponivel" data-id="B6">6</button>
-                                    <button type="button" class="assento disponivel" data-id="B7">7</button>
-                                    <button type="button" class="assento ocupado" data-id="B8">8</button>
-                                    <button type="button" class="assento disponivel" data-id="B9">9</button>
-                                    <button type="button" class="assento disponivel" data-id="B10">10</button>
-                                    <button type="button" class="assento disponivel" data-id="B11">11</button>
-                                    <button type="button" class="assento disponivel" data-id="B12">12</button>
+                                    <div class="grupo-assentos">
+                                        <button type="button" class="assento disponivel" data-id="B1">1</button>
+                                        <button type="button" class="assento disponivel" data-id="B2">2</button>
+                                        <button type="button" class="assento disponivel" data-id="B3">3</button>
+                                        <button type="button" class="assento disponivel" data-id="B4">4</button>
+                                        <button type="button" class="assento disponivel" data-id="B5">5</button>
+                                        <button type="button" class="assento disponivel" data-id="B6">6</button>
+                                    </div>
+                                    <div class="grupo-assentos">
+                                        <button type="button" class="assento disponivel" data-id="B7">7</button>
+                                        <button type="button" class="assento ocupado" data-id="B8">8</button>
+                                        <button type="button" class="assento disponivel" data-id="B9">9</button>
+                                        <button type="button" class="assento disponivel" data-id="B10">10</button>
+                                        <button type="button" class="assento disponivel" data-id="B11">11</button>
+                                        <button type="button" class="assento disponivel" data-id="B12">12</button>
+                                    </div>
                                 </div>
 
                                 <div class="fileira">
                                     <span class="identificacao-fileira">C</span>
-                                    <button type="button" class="assento disponivel" data-id="C1">1</button>
-                                    <button type="button" class="assento disponivel" data-id="C2">2</button>
-                                    <button type="button" class="assento disponivel" data-id="C3">3</button>
-                                    <button type="button" class="assento disponivel" data-id="C4">4</button>
-                                    <button type="button" class="assento disponivel" data-id="C5">5</button>
-                                    <button type="button" class="assento ocupado" data-id="C6">6</button>
-                                    <button type="button" class="assento disponivel" data-id="C7">7</button>
-                                    <button type="button" class="assento disponivel" data-id="C8">8</button>
-                                    <button type="button" class="assento disponivel" data-id="C9">9</button>
-                                    <button type="button" class="assento disponivel" data-id="C10">10</button>
-                                    <button type="button" class="assento disponivel" data-id="C11">11</button>
-                                    <button type="button" class="assento disponivel" data-id="C12">12</button>
+                                    <div class="grupo-assentos">
+                                        <button type="button" class="assento disponivel" data-id="C1">1</button>
+                                        <button type="button" class="assento disponivel" data-id="C2">2</button>
+                                        <button type="button" class="assento disponivel" data-id="C3">3</button>
+                                        <button type="button" class="assento disponivel" data-id="C4">4</button>
+                                        <button type="button" class="assento disponivel" data-id="C5">5</button>
+                                        <button type="button" class="assento ocupado" data-id="C6">6</button>
+                                    </div>
+                                    <div class="grupo-assentos">
+                                        <button type="button" class="assento disponivel" data-id="C7">7</button>
+                                        <button type="button" class="assento disponivel" data-id="C8">8</button>
+                                        <button type="button" class="assento disponivel" data-id="C9">9</button>
+                                        <button type="button" class="assento disponivel" data-id="C10">10</button>
+                                        <button type="button" class="assento disponivel" data-id="C11">11</button>
+                                        <button type="button" class="assento disponivel" data-id="C12">12</button>
+                                    </div>
                                 </div>
 
                                 <div class="fileira">
                                     <span class="identificacao-fileira">D</span>
-                                    <button type="button" class="assento disponivel" data-id="D1">1</button>
-                                    <button type="button" class="assento disponivel" data-id="D2">2</button>
-                                    <button type="button" class="assento disponivel" data-id="D3">3</button>
-                                    <button type="button" class="assento disponivel" data-id="D4">4</button>
-                                    <button type="button" class="assento disponivel" data-id="D5">5</button>
-                                    <button type="button" class="assento disponivel" data-id="D6">6</button>
-                                    <button type="button" class="assento ocupado" data-id="D7">7</button>
-                                    <button type="button" class="assento disponivel" data-id="D8">8</button>
-                                    <button type="button" class="assento disponivel" data-id="D9">9</button>
-                                    <button type="button" class="assento disponivel" data-id="D10">10</button>
-                                    <button type="button" class="assento disponivel" data-id="D11">11</button>
-                                    <button type="button" class="assento disponivel" data-id="D12">12</button>
+                                    <div class="grupo-assentos">
+                                        <button type="button" class="assento disponivel" data-id="D1">1</button>
+                                        <button type="button" class="assento disponivel" data-id="D2">2</button>
+                                        <button type="button" class="assento disponivel" data-id="D3">3</button>
+                                        <button type="button" class="assento disponivel" data-id="D4">4</button>
+                                        <button type="button" class="assento disponivel" data-id="D5">5</button>
+                                        <button type="button" class="assento disponivel" data-id="D6">6</button>
+                                    </div>
+                                    <div class="grupo-assentos">
+                                        <button type="button" class="assento ocupado" data-id="D7">7</button>
+                                        <button type="button" class="assento disponivel" data-id="D8">8</button>
+                                        <button type="button" class="assento disponivel" data-id="D9">9</button>
+                                        <button type="button" class="assento disponivel" data-id="D10">10</button>
+                                        <button type="button" class="assento disponivel" data-id="D11">11</button>
+                                        <button type="button" class="assento disponivel" data-id="D12">12</button>
+                                    </div>
                                 </div>
 
                                 <div class="fileira">
                                     <span class="identificacao-fileira">E</span>
-                                    <button type="button" class="assento disponivel" data-id="E1">1</button>
-                                    <button type="button" class="assento disponivel" data-id="E2">2</button>
-                                    <button type="button" class="assento disponivel" data-id="E3">3</button>
-                                    <button type="button" class="assento disponivel" data-id="E4">4</button>
-                                    <button type="button" class="assento disponivel" data-id="E5">5</button>
-                                    <button type="button" class="assento disponivel" data-id="E6">6</button>
-                                    <button type="button" class="assento disponivel" data-id="E7">7</button>
-                                    <button type="button" class="assento disponivel" data-id="E8">8</button>
-                                    <button type="button" class="assento disponivel" data-id="E9">9</button>
-                                    <button type="button" class="assento ocupado" data-id="E10">10</button>
-                                    <button type="button" class="assento disponivel" data-id="E11">11</button>
-                                    <button type="button" class="assento disponivel" data-id="E12">12</button>
+                                    <div class="grupo-assentos">
+                                        <button type="button" class="assento disponivel" data-id="E1">1</button>
+                                        <button type="button" class="assento disponivel" data-id="E2">2</button>
+                                        <button type="button" class="assento disponivel" data-id="E3">3</button>
+                                        <button type="button" class="assento disponivel" data-id="E4">4</button>
+                                        <button type="button" class="assento disponivel" data-id="E5">5</button>
+                                        <button type="button" class="assento disponivel" data-id="E6">6</button>
+                                    </div>
+                                    <div class="grupo-assentos">
+                                        <button type="button" class="assento disponivel" data-id="E7">7</button>
+                                        <button type="button" class="assento disponivel" data-id="E8">8</button>
+                                        <button type="button" class="assento disponivel" data-id="E9">9</button>
+                                        <button type="button" class="assento ocupado" data-id="E10">10</button>
+                                        <button type="button" class="assento disponivel" data-id="E11">11</button>
+                                        <button type="button" class="assento disponivel" data-id="E12">12</button>
+                                    </div>
                                 </div>
                             </section>
 
@@ -152,34 +212,42 @@
 
                                 <div class="fileira">
                                     <span class="identificacao-fileira">MA</span>
-                                    <button type="button" class="assento disponivel" data-id="MA1">1</button>
-                                    <button type="button" class="assento disponivel" data-id="MA2">2</button>
-                                    <button type="button" class="assento disponivel" data-id="MA3">3</button>
-                                    <button type="button" class="assento disponivel" data-id="MA4">4</button>
-                                    <button type="button" class="assento ocupado" data-id="MA5">5</button>
-                                    <button type="button" class="assento disponivel" data-id="MA6">6</button>
-                                    <button type="button" class="assento disponivel" data-id="MA7">7</button>
-                                    <button type="button" class="assento disponivel" data-id="MA8">8</button>
-                                    <button type="button" class="assento disponivel" data-id="MA9">9</button>
-                                    <button type="button" class="assento disponivel" data-id="MA10">10</button>
-                                    <button type="button" class="assento disponivel" data-id="MA11">11</button>
-                                    <button type="button" class="assento disponivel" data-id="MA12">12</button>
+                                    <div class="grupo-assentos">
+                                        <button type="button" class="assento disponivel" data-id="MA1">1</button>
+                                        <button type="button" class="assento disponivel" data-id="MA2">2</button>
+                                        <button type="button" class="assento disponivel" data-id="MA3">3</button>
+                                        <button type="button" class="assento disponivel" data-id="MA4">4</button>
+                                        <button type="button" class="assento ocupado" data-id="MA5">5</button>
+                                        <button type="button" class="assento disponivel" data-id="MA6">6</button>
+                                    </div>
+                                    <div class="grupo-assentos">
+                                        <button type="button" class="assento disponivel" data-id="MA7">7</button>
+                                        <button type="button" class="assento disponivel" data-id="MA8">8</button>
+                                        <button type="button" class="assento disponivel" data-id="MA9">9</button>
+                                        <button type="button" class="assento disponivel" data-id="MA10">10</button>
+                                        <button type="button" class="assento disponivel" data-id="MA11">11</button>
+                                        <button type="button" class="assento disponivel" data-id="MA12">12</button>
+                                    </div>
                                 </div>
 
                                 <div class="fileira">
                                     <span class="identificacao-fileira">MB</span>
-                                    <button type="button" class="assento disponivel" data-id="MB1">1</button>
-                                    <button type="button" class="assento disponivel" data-id="MB2">2</button>
-                                    <button type="button" class="assento disponivel" data-id="MB3">3</button>
-                                    <button type="button" class="assento disponivel" data-id="MB4">4</button>
-                                    <button type="button" class="assento disponivel" data-id="MB5">5</button>
-                                    <button type="button" class="assento disponivel" data-id="MB6">6</button>
-                                    <button type="button" class="assento disponivel" data-id="MB7">7</button>
-                                    <button type="button" class="assento disponivel" data-id="MB8">8</button>
-                                    <button type="button" class="assento ocupado" data-id="MB9">9</button>
-                                    <button type="button" class="assento disponivel" data-id="MB10">10</button>
-                                    <button type="button" class="assento disponivel" data-id="MB11">11</button>
-                                    <button type="button" class="assento disponivel" data-id="MB12">12</button>
+                                    <div class="grupo-assentos">
+                                        <button type="button" class="assento disponivel" data-id="MB1">1</button>
+                                        <button type="button" class="assento disponivel" data-id="MB2">2</button>
+                                        <button type="button" class="assento disponivel" data-id="MB3">3</button>
+                                        <button type="button" class="assento disponivel" data-id="MB4">4</button>
+                                        <button type="button" class="assento disponivel" data-id="MB5">5</button>
+                                        <button type="button" class="assento disponivel" data-id="MB6">6</button>
+                                    </div>
+                                    <div class="grupo-assentos">
+                                        <button type="button" class="assento disponivel" data-id="MB7">7</button>
+                                        <button type="button" class="assento disponivel" data-id="MB8">8</button>
+                                        <button type="button" class="assento ocupado" data-id="MB9">9</button>
+                                        <button type="button" class="assento disponivel" data-id="MB10">10</button>
+                                        <button type="button" class="assento disponivel" data-id="MB11">11</button>
+                                        <button type="button" class="assento disponivel" data-id="MB12">12</button>
+                                    </div>
                                 </div>
                             </section>
 
@@ -219,46 +287,6 @@
 
                     </div>
                 </section>
-
-                <aside class="resumo-selecao">
-                    <h3>Resumo da reserva</h3>
-
-                    <div class="dados-reserva">
-                        <p class="linha-reserva">
-                            <strong>Assentos:</strong>
-                            <span id="assentos-selecionados">Nenhum</span>
-                        </p>
-
-                        <p class="linha-reserva">
-                            <strong>Quantidade:</strong>
-                            <span id="quantidade-assentos">0</span>
-                        </p>
-
-                        <p class="linha-reserva">
-                            <strong>Valor unitário:</strong>
-                            <span>R$ 15,00</span>
-                        </p>
-
-                        <p class="linha-reserva">
-                            <strong>Total:</strong>
-                            <span id="valor-total">R$ 0,00</span>
-                        </p>
-                    </div>
-
-                    <div class="acoes-reserva">
-                        <button type="button" id="confirmar-reserva">Confirmar reserva</button>
-                        <button type="button" id="limpar-selecao" disabled>Limpar seleção</button>
-                    </div>
-
-                    <div id="mensagens"></div>
-
-                    <section class="legenda-assentos">
-                        <h4>Legenda</h4>
-                        <p><span class="legenda-disponivel"></span>Disponível</p>
-                        <p><span class="legenda-selecionado"></span>Selecionado</p>
-                        <p><span class="legenda-ocupado"></span>Ocupado</p>
-                    </section>
-                </aside>
 
             </div>
         </main>

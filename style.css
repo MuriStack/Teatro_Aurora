@@ -49,19 +49,23 @@ main h2 {
 
 .layout-teatro {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
     align-items: flex-start;
     gap: 20px;
+    width: fit-content;
+    margin: 0 30px;
 }
 
 .area-teatro {
     text-align: center;
+    width: 820px;
 }
 
 .palco {
+    width: 100%;
     margin: 0 0 25px;
-    padding: 18px;
+    padding: 22px;
     background-color: #4a1e1e;
     border: 2px solid #a77b3b;
     color: #f5e6c8;
@@ -78,16 +82,16 @@ main h2 {
 .mapa-teatro {
     display: flex;
     align-items: stretch;
-    justify-content: center;
-    gap: 10px;
+    justify-content: space-between;
+    gap: 15px;
 }
 
 .setores-centrais {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    width: 430px;
-    min-width: 430px;
+    width: 480px;
+    min-width: 480px;
     text-align: center;
 }
 
@@ -117,7 +121,16 @@ main h2 {
 }
 
 .fileira {
-    margin-bottom: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    margin-bottom: 10px;
+}
+
+.grupo-assentos {
+    display: inline-flex;
+    gap: 4px;
 }
 
 .identificacao-fileira {
@@ -130,9 +143,9 @@ main h2 {
 }
 
 .assento {
-    width: 26px;
-    height: 26px;
-    margin: 2px;
+    width: 32px;
+    height: 32px;
+    margin: 0;
     border: 1px solid #a77b3b;
     border-radius: 5px;
     font-size: 10px;
@@ -153,8 +166,8 @@ main h2 {
 .camarotes-esquerda,
 .camarotes-direita {
     display: block;
-    width: 145px;
-    min-width: 145px;
+    width: 155px;
+    min-width: 155px;
 }
 
 .camarote {
@@ -172,9 +185,9 @@ main h2 {
 }
 
 .camarote button {
-    width: 26px;
-    height: 26px;
-    margin: 2px;
+    width: 32px;
+    height: 32px;
+    margin: 0;
     border: 1px solid #a77b3b;
     border-radius: 5px;
     background-color: #31543a;
@@ -328,6 +341,7 @@ main h2 {
 }
 
 footer {
+    width: 100%;
     margin-top: 35px;
     padding: 16px;
     background-color: #241613;

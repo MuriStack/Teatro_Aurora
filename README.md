@@ -8,8 +8,6 @@ A aplicação consiste em um sistema web interativo de visualização e reserva 
 
 ## 🌐 Acesse o projeto
 
-O site está disponível pelo GitHub Pages:
-
 [https://muristack.github.io/Teatro_Aurora/](https://muristack.github.io/Teatro_Aurora/)
 
 ## ✨ Sobre o projeto

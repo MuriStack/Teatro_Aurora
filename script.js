@@ -3,6 +3,7 @@ var rotuloAssentos = document.querySelector('.rotulo-reserva');
 var assentosSelecionadosP = document.getElementById('assentos-selecionados');
 var quantidadeAssentosP = document.getElementById('quantidade-assentos');
 var valorTotalP = document.getElementById('valor-total');
+var confirmarReservaBtn = document.getElementById('confirmar-reserva');
 var limparSelecaoBtn = document.getElementById('limpar-selecao');
 var mensagensDiv = document.getElementById('mensagens');
 
@@ -13,7 +14,6 @@ function mostrarMensagem(mensagem) {
     mensagensDiv.textContent = mensagem;
 }
 
-// Junta o novo assento à lista do setor, com vírgula se precisar
 function adicionarNaLista(lista, id) {
     if (lista == '') {
         return id;
@@ -95,6 +95,23 @@ for (var i = 0; i < assentos.length; i++) {
         atualizarResumo();
     });
 }
+
+confirmarReservaBtn.addEventListener('click', function() {
+    if (assentosSelecionados.length == 0) {
+        mostrarMensagem('Nenhum assento selecionado.');
+        return;
+    }
+
+    mostrarMensagem('Reserva confirmada: ' + assentosSelecionadosP.textContent + '. Total: ' + valorTotalP.textContent + '.');
+
+    for (var i = 0; i < assentosSelecionados.length; i++) {
+        assentosSelecionados[i].classList.remove('selecionado', 'disponivel');
+        assentosSelecionados[i].classList.add('ocupado');
+    }
+
+    assentosSelecionados = [];
+    atualizarResumo();
+});
 
 limparSelecaoBtn.addEventListener('click', function() {
     if (assentosSelecionados.length == 0) {

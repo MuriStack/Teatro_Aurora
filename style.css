@@ -157,19 +157,22 @@ main h2 {
     height: 38px;
     margin: 0;
     border: 1px solid #a77b3b;
-    border-radius: 5px;
+    border-bottom: 5px solid #1d3826;
+    border-radius: 10px 10px 2px 2px;
     font-size: 10px;
     cursor: pointer;
 }
 
 .disponivel {
-    background-color: #31543a;
-    color: #f5e6c8;
+    background-color: #008000;
+    border-bottom-color: #004d00;
+    color: #ffffff;
 }
 
 .ocupado {
-    background-color: #55504b;
-    color: #f5e6c8;
+    background-color: #a00000;
+    border-bottom-color: #580000;
+    color: #ffffff;
     cursor: not-allowed;
 }
 
@@ -199,16 +202,18 @@ main h2 {
     height: 32px;
     margin: 0;
     border: 1px solid #a77b3b;
-    border-radius: 5px;
-    background-color: #31543a;
-    color: #f5e6c8;
+    border-bottom: 5px solid #004d00;
+    border-radius: 9px 9px 2px 2px;
+    background-color: #008000;
+    color: #ffffff;
     font-size: 10px;
     cursor: pointer;
 }
 
 .camarote button.ocupado {
-    background-color: #55504b;
-    color: #f5e6c8;
+    background-color: #a00000;
+    border-bottom-color: #580000;
+    color: #ffffff;
     cursor: not-allowed;
 }
 
@@ -367,7 +372,8 @@ footer {
 }
 
 .assento.selecionado {
-    background-color: #a77b3b;
+    background-color: #d99400;
+    border-bottom-color: #805500;
     color: #17100e;
     font-weight: bold;
 }

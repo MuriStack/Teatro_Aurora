@@ -26,13 +26,13 @@ A proposta visual é inspirada na arquitetura dos teatros antigos, com elementos
 
 ## 🛠️ Tecnologias
 
-O desenvolvimento utilizará as tecnologias estudadas durante a disciplina:
+O desenvolvimento utilizou as tecnologias estudadas durante a disciplina:
 
 - **HTML5:** estruturação e organização do conteúdo.
 - **CSS3:** estilização e construção da interface.
 - **JavaScript:** funcionalidades e interatividade.
 
-O projeto será desenvolvido sem frameworks ou bibliotecas externas.
+O projeto foi desenvolvido sem frameworks ou bibliotecas externas.
 
 ## 👥 Equipe de desenvolvimento
 
@@ -77,9 +77,17 @@ O projeto será desenvolvido sem frameworks ou bibliotecas externas.
   </tr>
 </table>
 
+## 📄 Documentação
+
+- [DRI](docs/DRI.md)
+- [Planejamento do JavaScript](docs/planejamento-js.md)
+- [Relatório de testes](docs/relatorio-testes.md)
+- [Wireframe v0](docs/wireframe.png)
+- [Wireframe v1](docs/wireframe-v1.png)
+
 ## 📌 Status do projeto
 
-🚧 Em desenvolvimento.
+✅ Concluído.
 
 ## 🎓 Instituição
 
